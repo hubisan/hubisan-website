@@ -55,8 +55,8 @@
   function update() {
     frame = null;
     const scroll = reducedMotion.matches ? 0 : Math.max(0, window.scrollY);
-    const logo = Math.min(scroll * (compact.matches ? 0.10 : 0.16), compact.matches ? 26 : 44);
-    const brand = Math.min(scroll * (compact.matches ? 0.035 : 0.055), compact.matches ? 6 : 10);
+    const logo = Math.min(scroll * (compact.matches ? 0.28 : 0.45), compact.matches ? 58 : 110);
+    const brand = Math.min(scroll * (compact.matches ? 0.09 : 0.15), compact.matches ? 14 : 26);
     header.style.setProperty('--logo-parallax', logo.toFixed(2) + 'px');
     header.style.setProperty('--brand-parallax', brand.toFixed(2) + 'px');
   }
