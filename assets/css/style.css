@@ -1,7 +1,7 @@
 @font-face{font-family:Fraunces;src:url("../fonts/Fraunces_400Regular.ttf") format("truetype");font-display:swap}
 @font-face{font-family:Fraunces;src:url("../fonts/Fraunces_400Regular_Italic.ttf") format("truetype");font-style:italic;font-display:swap}
 *{box-sizing:border-box}
-:root{--cream:#fff0db;--mint:#98e7d5;--copper:#e5a371;--rule:#aa98b064;--rule-strong:#c1a9c38c;--cream-text:rgb(255 248 231 / .82);--mint-text:rgb(184 255 230 / .82);--copper-text:rgb(255 195 134 / .82);--text-shadow:0 1px 13px rgb(12 7 19 / .44);color-scheme:dark;scroll-padding-top:16px}
+:root{--cream:#fff0db;--mint:#98e7d5;--copper:#e5a371;--rule:#aa98b064;--rule-strong:#c1a9c38c;--cream-text:var(--cream);--mint-text:var(--mint);--copper-text:var(--copper);--text-shadow:0 1px 13px rgb(12 7 19 / .44);color-scheme:dark;scroll-padding-top:16px}
 body{position:relative;display:flex;flex-direction:column;overflow-x:clip;margin:0;min-height:100vh;color:var(--cream-text);background:#120e1a;font:16px/1.5 Fraunces,Georgia,serif;text-shadow:var(--text-shadow);isolation:isolate}
 body:before,body:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
 body:before{background:
@@ -22,7 +22,6 @@ header{isolation:auto}
 nav{position:relative;z-index:1;gap:clamp(18px,4vw,54px);font:400 clamp(17px,1.75vw,21px)/1.35 Fraunces,Georgia,serif;text-shadow:var(--text-shadow)}
 main{isolation:isolate}
 #projekte{position:relative}
-#projekte h1,#projekte summary strong,#projekte summary span{text-shadow:var(--text-shadow)}
 nav a{padding:12px 0}
 nav a:hover,footer a:hover,#kontakt a:hover,summary:hover strong{color:var(--mint-text)}
 h1,h2,strong,p{margin:0}
@@ -68,4 +67,32 @@ nav{width:100%;justify-content:space-between;padding-left:0}
 #logo-art{top:10px;left:-22%;width:128vw}
 summary{gap:9px}
 summary strong{font-size:20px}
+}
+
+/* Pigment texture is clipped to the glyphs, not applied to the whole text layer. */
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+  .brand,nav a,h1,h2,summary strong,summary span,small,details p,#profil p>span,#kontakt a,footer>span,footer a{
+    --ink:var(--cream-text);
+    background-color:var(--ink);
+    background-image:url("../textures/ink-grain.svg");
+    background-size:180px 180px;
+    background-repeat:repeat;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+    text-shadow:none;
+    filter:drop-shadow(0 1px 8px rgb(12 7 19 / .38));
+  }
+  .brand,h1,h2{--ink:var(--copper-text)}
+  small,nav a:hover,footer a:hover,#kontakt a:hover,summary:hover strong{--ink:var(--mint-text)}
+}
+@media (forced-colors:active), print{
+  .brand,nav a,h1,h2,summary strong,summary span,small,details p,#profil p>span,#kontakt a,footer>span,footer a{
+    background:none;
+    color:inherit;
+    -webkit-text-fill-color:currentColor;
+    filter:none;
+    text-shadow:none;
+  }
 }
