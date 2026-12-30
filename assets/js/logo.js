@@ -92,3 +92,39 @@
   document.fonts?.ready.then(updateBackdrop);
   updateBackdrop();
 })();
+
+// Native details semantics, with a 300 ms height animation in browsers with WAAPI.
+(() => {
+  document.querySelectorAll('details').forEach(detail => {
+    const summary = detail.querySelector('summary');
+    const content = detail.querySelector('.project-description');
+    if (!summary || !content || typeof content.animate !== 'function') return;
+    let active = null;
+
+    summary.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      event.preventDefault();
+      const opening = active ? !active.opening : !detail.open;
+      const start = detail.open ? content.getBoundingClientRect().height : 0;
+      if (active) {
+        active.animation.cancel();
+        active = null;
+      }
+      if (opening) detail.open = true;
+      const end = opening ? content.getBoundingClientRect().height : 0;
+      content.style.overflow = 'hidden';
+      const animation = content.animate(
+        [{height: start + 'px'}, {height: end + 'px'}],
+        {duration:300, easing:'ease-out', fill:'both'}
+      );
+      active = {animation, opening};
+      animation.onfinish = () => {
+        if (active?.animation !== animation) return;
+        detail.open = opening;
+        active = null;
+        animation.cancel();
+        content.style.removeProperty('overflow');
+      };
+    });
+  });
+})();
