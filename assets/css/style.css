@@ -1,5 +1,5 @@
 @font-face{font-family:"Playfair Display";src:url("../fonts/playfair-bold-italic.woff") format("woff");font-style:italic;font-weight:700;font-display:swap}
-@font-face{font-family:"Playfair Display SC";src:url("../fonts/playfair-sc-italic.woff") format("woff");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Playfair Display SC";src:url("../fonts/playfair-sc-regular.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:Fraunces;src:url("../fonts/Fraunces_400Regular.ttf") format("truetype");font-display:swap}
 @font-face{font-family:Fraunces;src:url("../fonts/Fraunces_400Regular_Italic.ttf") format("truetype");font-style:italic;font-display:swap}
 *{box-sizing:border-box}
@@ -33,7 +33,7 @@ small{color:var(--mint-text)}
 section{border-top:3px solid var(--rule-strong)}
 section + section{margin-top:clamp(32px,4vw,56px)}
 .label{padding:24px 0}
-h1,h2{font:italic 400 clamp(23px,2.8vw,28px)/1.25 "Playfair Display SC",Georgia,serif;letter-spacing:.075em;color:var(--copper-text)}
+h1,h2{font:400 clamp(23px,2.8vw,28px)/1.25 "Playfair Display SC",Georgia,serif;letter-spacing:.075em;color:var(--copper-text)}
 details,.info p,footer{border-top:1px solid var(--rule)}
 summary{cursor:pointer;list-style:none;gap:clamp(16px,3vw,42px);padding:21px 0}
 summary::-webkit-details-marker{display:none}
