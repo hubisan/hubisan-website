@@ -101,3 +101,9 @@ summary strong{font-size:20px}
 
 /* Standard OpenType ligatures, including on elements using the font shorthand. */
 html,body,.brand,nav,h1,h2,strong,.info p,small,footer{font-variant-ligatures:common-ligatures}
+
+/* Slow, bounded motion gives the header artwork subtle depth. */
+@media (prefers-reduced-motion:no-preference){
+  #logo-art{transform:translateY(var(--logo-parallax,0px))}
+  .brand{transform:translateY(var(--brand-parallax,0px))}
+}

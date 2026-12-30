@@ -43,3 +43,32 @@
   }
   render();
 })();
+
+// The canvas is drawn once; scrolling only changes the two CSS transforms.
+(() => {
+  const header = document.querySelector('header');
+  if (!header) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = window.matchMedia('(max-width: 760px)');
+  let frame = null;
+
+  function update() {
+    frame = null;
+    const scroll = reducedMotion.matches ? 0 : Math.max(0, window.scrollY);
+    const logo = Math.min(scroll * (compact.matches ? 0.10 : 0.16), compact.matches ? 26 : 44);
+    const brand = Math.min(scroll * (compact.matches ? 0.035 : 0.055), compact.matches ? 6 : 10);
+    header.style.setProperty('--logo-parallax', logo.toFixed(2) + 'px');
+    header.style.setProperty('--brand-parallax', brand.toFixed(2) + 'px');
+  }
+
+  function schedule() {
+    if (frame === null) frame = window.requestAnimationFrame(update);
+  }
+
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule, {passive:true});
+  window.addEventListener('pageshow', schedule);
+  reducedMotion.addEventListener('change', schedule);
+  compact.addEventListener('change', schedule);
+  update();
+})();
