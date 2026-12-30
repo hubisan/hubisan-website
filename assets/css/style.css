@@ -1,3 +1,5 @@
+@font-face{font-family:"Playfair Display";src:url("../fonts/playfair-bold-italic.woff") format("woff");font-style:italic;font-weight:700;font-display:swap}
+@font-face{font-family:"Playfair Display SC";src:url("../fonts/playfair-sc.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:Fraunces;src:url("../fonts/Fraunces_400Regular.ttf") format("truetype");font-display:swap}
 @font-face{font-family:Fraunces;src:url("../fonts/Fraunces_400Regular_Italic.ttf") format("truetype");font-style:italic;font-display:swap}
 *{box-sizing:border-box}
@@ -16,7 +18,7 @@ a{color:inherit;text-decoration:none}
 header,nav,.brand,.label,summary,footer{display:flex;align-items:center}
 header,footer,.label{justify-content:space-between}
 header{position:relative;padding:56px 0 38px;min-height:138px}
-.brand{position:relative;z-index:1;font:400 27px Fraunces,Georgia,serif;letter-spacing:-.04em;min-height:44px;color:var(--copper-text);text-shadow:var(--text-shadow)}
+.brand{position:relative;z-index:1;font:italic 700 clamp(34px,4vw,40px)/1.15 "Playfair Display",Georgia,serif;letter-spacing:.05em;min-height:44px;padding-inline-end:.12em;color:var(--copper-text);text-shadow:var(--text-shadow)}
 #logo-art{position:absolute;left:-13%;top:18px;width:min(670px,84vw);height:auto;pointer-events:none;z-index:-1}
 header{isolation:auto}
 nav{position:relative;z-index:1;gap:clamp(18px,4vw,54px);font:400 clamp(17px,1.75vw,21px)/1.35 Fraunces,Georgia,serif;text-shadow:var(--text-shadow)}
@@ -31,7 +33,7 @@ small{color:var(--mint-text)}
 section{border-top:3px solid var(--rule-strong)}
 section + section{margin-top:clamp(32px,4vw,56px)}
 .label{padding:24px 0}
-h1,h2{font:600 clamp(15px,1.55vw,19px)/1.35 Arial,Helvetica,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--copper-text)}
+h1,h2{font:400 clamp(23px,2.8vw,28px)/1.25 "Playfair Display SC",Georgia,serif;letter-spacing:.075em;color:var(--copper-text)}
 details,.info p,footer{border-top:1px solid var(--rule)}
 summary{cursor:pointer;list-style:none;gap:clamp(16px,3vw,42px);padding:21px 0}
 summary::-webkit-details-marker{display:none}
@@ -51,7 +53,7 @@ footer{padding:24px 0;margin-top:auto}
 @media(max-width:760px){
 header,main,footer{width:89%}
 header{padding:40px 0 32px;min-height:116px}
-.brand{font-size:25px}
+.brand{font-size:34px}
 #logo-art{left:-16%;top:12px;width:min(650px,103vw)}
 nav{gap:16px;font-size:17px}
 .label,.info h2{padding:19px 0}
@@ -96,3 +98,6 @@ summary strong{font-size:20px}
     text-shadow:none;
   }
 }
+
+/* Standard OpenType ligatures, including on elements using the font shorthand. */
+html,body,.brand,nav,h1,h2,strong,.info p,small,footer{font-variant-ligatures:common-ligatures}
