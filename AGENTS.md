@@ -1,0 +1,35 @@
+# Hubisan Website
+
+## Ziel
+
+Eine kleine persönliche statische Website, direkt über GitHub Pages betreibbar. Der User iteriert zuerst am Design und ergänzt danach Inhalte. Bestehende Designentscheide bei Änderungen beibehalten, sofern der User keine Änderung wünscht.
+
+## Technische Basis
+
+- HTML, CSS und Vanilla JavaScript ohne Build-Schritt.
+- Lokale Assets und relative Pfade für GitHub Pages, auch unter einem Projektpfad.
+- Keine externen Schriften, CDN-Abhängigkeiten oder Frameworks.
+- Inhalte in `index.html`, Gestaltung in `assets/css/style.css`, Logo-Effekt in `assets/js/logo.js`.
+- Responsive Darstellung und sichtbare, gewöhnliche Navigation.
+- Bei lokalen Anleitungen Linux/Bash verwenden.
+- Schweizer Rechtschreibung.
+
+## Festgelegtes Design
+
+- Eine einzige dunkle Farbwelt mit Kupfer/Bronze, tiefem Violett und dunkler Mitte. Kein Theme-Switcher.
+- Breiter, flacher Farbbogen im Hintergrund, dunkle gedämpfte Töne, Mint nur als dezenter Schimmer ganz unten. Kein schwarzer Umriss.
+- Eine durchgehende, sichtbare Papiertextur im Hintergrund, mit feiner Körnung und gröberen unregelmässigen Fasern und Flecken. Keine separaten Texturflächen auf den Inhalten.
+- Keine Titelbilder, keine Ortsbezüge, kein grosser Hero-Bereich, kein Domainname im Header.
+- Kompakter Header mit «Hubisan» und klassischer Navigation auf gleicher Höhe. «Hubisan» in Bronze, Navigation in Fraunces.
+- Grosses kupferfarbenes H-Logo hinter dem Header, leicht nach links versetzt und mit oberem Abstand. Nach unten in den ersten Abschnitt auslaufend. Gewählter Effekt: D – Prismenglas. Kein Vergleichs-Switcher, keine zusätzlichen Linien um das Logo.
+- Fraunces für Projektnamen, Texte und Navigation. Schriftgrössen mit sinnvollen Maximalwerten begrenzen. Dezenter dunkler Textschatten, insbesondere vor dem Logo, für Tiefe und bessere Lesbarkeit.
+- Abschnittstitel deutlich vom Fliesstext unterscheiden: serifenlose, leicht gesperrte Grossbuchstaben in `#E5A371`.
+- Reihenfolge: Projekte, Über mich, Kontakt. Keine Linie unter der Navigation. Kräftigere Trennlinie vor jedem Abschnittstitel, dünne Linien darunter und zwischen Projektzeilen, mit Abstand vor neuen Abschnitten.
+- Aufklappbare Projektbeschreibungen, klare Lesbarkeit auch mobil. Aktuelle Farben und Abstände sind im CSS festgehalten.
+
+## Prüfen
+
+- Lokal mit `python3 -m http.server 8000` ansehen.
+- Vor Änderungen und Veröffentlichung Platzhalter prüfen, keine erfundenen Fakten zur Person ergänzen.
+- Desktop- und Mobilansicht kontrollieren, insbesondere Überlagerung des Logos, Kontrast, Schriftgrössen, Navigation und aufklappbare Projekte.
+- Keine Secrets oder privaten Daten in dieses öffentliche Repository aufnehmen.

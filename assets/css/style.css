@@ -1,0 +1,71 @@
+@font-face{font-family:Fraunces;src:url("../fonts/Fraunces_400Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:Fraunces;src:url("../fonts/Fraunces_400Regular_Italic.ttf") format("truetype");font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+:root{--cream:#fff0db;--mint:#98e7d5;--copper:#e5a371;--rule:#aa98b064;--rule-strong:#c1a9c38c;color-scheme:dark;scroll-padding-top:16px}
+body{position:relative;display:flex;flex-direction:column;overflow-x:clip;margin:0;min-height:100vh;color:var(--cream);background:#120e1a;font:16px/1.5 Arial,Helvetica,sans-serif;isolation:isolate}
+body:before,body:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+body:before{background:
+ radial-gradient(ellipse 89% 71% at 50% 57%,#0b0910 0%,#120d18 37%,#1c1429 52%,#282044 66%,#3c2033 80%,transparent 100%),
+ linear-gradient(180deg,#25140ed9 0%,#341c1280 28%,transparent 65%,#1a111a99),
+ linear-gradient(90deg,#80512c,#55311e 13%,#402219 50%,#55311e 87%,#80512c)}
+body:after{opacity:.64;mix-blend-mode:screen;background:url("../textures/fibers.svg") repeat,url("../textures/paper-grain.svg") repeat;background-size:1100px 1300px,240px 240px}
+header,main,footer{width:min(84%,1100px);margin:0 auto}
+main,footer{position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+header,nav,.brand,.label,summary,footer{display:flex;align-items:center}
+header,footer,.label{justify-content:space-between}
+header{position:relative;padding:56px 0 38px;min-height:138px}
+.brand{position:relative;z-index:1;font:400 27px Fraunces,Georgia,serif;letter-spacing:-.04em;min-height:44px;color:var(--copper);text-shadow:0 1px 9px #0e0a14}
+#logo-art{position:absolute;left:-13%;top:18px;width:min(670px,84vw);height:auto;pointer-events:none;z-index:-1}
+header{isolation:auto}
+nav{position:relative;z-index:1;gap:clamp(18px,4vw,54px);font:400 clamp(17px,1.75vw,21px)/1.35 Fraunces,Georgia,serif;text-shadow:0 1px 8px #100b15}
+main{isolation:isolate}
+#projekte{position:relative}
+#projekte h1,#projekte summary strong,#projekte summary span{ text-shadow:0 1px 10px #100b15,0 0 3px #100b15 }
+nav a{padding:12px 0}
+nav a:hover,footer a:hover,#kontakt a:hover,summary:hover strong{color:var(--mint)}
+h1,h2,strong,p{margin:0}
+h1,h2,strong,.info p{font:400 1em/1.2 Fraunces,Georgia,serif;letter-spacing:-.04em}
+small,footer{font:13px/1.4 monospace;letter-spacing:.07em;text-transform:uppercase}
+small{color:var(--mint)}
+section{border-top:3px solid var(--rule-strong)}
+section + section{margin-top:clamp(32px,4vw,56px)}
+.label{padding:24px 0}
+h1,h2{font:600 clamp(15px,1.55vw,19px)/1.35 Arial,Helvetica,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--copper)}
+details,.info p,footer{border-top:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;gap:clamp(16px,3vw,42px);padding:21px 0}
+summary::-webkit-details-marker{display:none}
+summary strong{flex:1;font-size:clamp(21px,2.6vw,26px)}
+summary span{width:20%;font-size:15px}
+summary:after{content:'+';color:var(--copper);font-size:25px;line-height:1}
+details[open] summary:after{content:'−'}
+
+details p{max-width:56ch;padding:0 0 26px;margin-left:calc(clamp(16px,3vw,42px) + 18px);font-size:17px}
+.info h2{padding:24px 0}
+.info p{font-size:clamp(22px,2.65vw,30px);line-height:1.28;letter-spacing:-.03em;padding:30px 6% 22px 24%}
+#kontakt a{font-size:clamp(24px,3.5vw,36px);font-style:italic;overflow-wrap:anywhere}
+footer{padding:24px 0;margin-top:auto}
+.horizon{height:clamp(36px,5vw,68px);position:relative;overflow:hidden}
+.horizon:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse min(40vw,430px) 45px at 50% 115%,#529f91ba 0%,#306e70a6 32%,#1f465b65 56%,transparent 100%);filter:blur(5px)}
+@media(max-width:760px){body:before{background-size:108% 100%;background-position:center}}
+@media(max-width:760px){
+header,main,footer{width:89%}
+header{padding:40px 0 32px;min-height:116px}
+.brand{font-size:25px}
+#logo-art{left:-16%;top:12px;width:min(650px,103vw)}
+nav{gap:16px;font-size:17px}
+.label,.info h2{padding:19px 0}
+summary span,.label small{display:none}
+summary{padding:18px 0;gap:12px}
+summary small,footer{font-size:11px}
+.info p{padding:22px 0 20px}
+details p{margin-left:26px;font-size:16px}
+}
+@media(max-width:480px){
+header{flex-wrap:wrap;gap:13px;padding-bottom:25px}
+nav{width:100%;justify-content:space-between;padding-left:0}
+#logo-art{top:10px;left:-22%;width:128vw}
+summary{gap:9px}
+summary strong{font-size:20px}
+}
