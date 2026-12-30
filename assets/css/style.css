@@ -1,7 +1,7 @@
 @font-face{font-family:Fraunces;src:url("../fonts/Fraunces_400Regular.ttf") format("truetype");font-display:swap}
 @font-face{font-family:Fraunces;src:url("../fonts/Fraunces_400Regular_Italic.ttf") format("truetype");font-style:italic;font-display:swap}
 *{box-sizing:border-box}
-:root{--cream:#fff0db;--mint:#98e7d5;--copper:#e5a371;--rule:#aa98b064;--rule-strong:#c1a9c38c;--cream-text:rgb(255 254 233 / .94);--mint-text:rgb(163 249 228 / .92);--copper-text:rgb(246 176 122 / .92);--text-shadow:0 1px 13px rgb(12 7 19 / .44);color-scheme:dark;scroll-padding-top:16px}
+:root{--cream:#fff0db;--mint:#98e7d5;--copper:#e5a371;--rule:#aa98b064;--rule-strong:#c1a9c38c;--cream-text:rgb(255 248 231 / .82);--mint-text:rgb(184 255 230 / .82);--copper-text:rgb(255 195 134 / .82);--text-shadow:0 1px 13px rgb(12 7 19 / .44);color-scheme:dark;scroll-padding-top:16px}
 body{position:relative;display:flex;flex-direction:column;overflow-x:clip;margin:0;min-height:100vh;color:var(--cream-text);background:#120e1a;font:16px/1.5 Fraunces,Georgia,serif;text-shadow:var(--text-shadow);isolation:isolate}
 body:before,body:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
 body:before{background:
