@@ -10,7 +10,7 @@ body:before{background:
  radial-gradient(ellipse 89% 71% at 50% 57%,#0b0910 0%,#120d18 37%,#1c1429 52%,#282044 66%,#3c2033 80%,transparent 100%),
  linear-gradient(180deg,#25140ed9 0%,#341c1280 28%,transparent 65%,#1a111a99),
  linear-gradient(90deg,#80512c,#55311e 13%,#402219 50%,#55311e 87%,#80512c)}
-body:after{opacity:.64;mix-blend-mode:screen;background:url("../textures/fibers.svg") repeat,url("../textures/paper-grain.svg") repeat;background-size:1100px 1300px,240px 240px}
+body:after{opacity:.58;mix-blend-mode:screen;background:url("../textures/fibers.svg") repeat,url("../textures/paper-grain.svg") repeat;background-size:1100px 1300px,240px 240px}
 header,main,footer{width:min(84%,1100px);margin:0 auto}
 main,footer{position:relative;z-index:1}
 a{color:inherit;text-decoration:none}
@@ -19,7 +19,7 @@ header,nav,.brand,.label,summary,footer{display:flex;align-items:center}
 header,footer,.label{justify-content:space-between}
 header{position:relative;padding:56px 0 38px;min-height:138px}
 .brand{position:relative;z-index:1;font:italic 700 clamp(34px,4vw,40px)/1.15 "Playfair Display",Georgia,serif;letter-spacing:.05em;min-height:44px;padding-inline-end:.12em;color:var(--copper-text);text-shadow:var(--text-shadow)}
-#logo-art{position:absolute;left:-13%;top:18px;width:min(670px,84vw);height:auto;pointer-events:none;z-index:-1}
+#logo-art{position:absolute;left:-13%;top:18px;width:min(670px,84vw);height:auto;opacity:.78;pointer-events:none;z-index:-1}
 header{isolation:auto}
 nav{position:relative;z-index:1;gap:clamp(18px,4vw,54px);font:400 clamp(17px,1.75vw,21px)/1.35 Fraunces,Georgia,serif;text-shadow:var(--text-shadow)}
 main{isolation:isolate}
