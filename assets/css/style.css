@@ -112,7 +112,25 @@ html,body,.brand,nav,h1,h2,strong,.info p,small,footer{font-variant-ligatures:co
   details::details-content{
     block-size:0;
     overflow:clip;
-    transition:block-size 300ms ease,content-visibility 300ms allow-discrete;
+    transition:block-size 120ms ease,content-visibility 120ms allow-discrete;
   }
   details[open]::details-content{block-size:auto}
+}
+
+/* A slim, plum-toned scrollbar, with the same paper grain as the page. */
+@media (forced-colors:none){
+  @supports selector(::-webkit-scrollbar){
+    html::-webkit-scrollbar{width:10px;height:10px}
+    html::-webkit-scrollbar-track{background:url("../textures/paper-grain.svg") repeat,#241b30}
+    html::-webkit-scrollbar-thumb{
+      background:linear-gradient(180deg,#95718a,#785e79);
+      border:2px solid #241b30;
+      border-radius:8px;
+    }
+    html::-webkit-scrollbar-thumb:hover{background:#bd8c72}
+    html::-webkit-scrollbar-corner{background:#241b30}
+  }
+  @supports not selector(::-webkit-scrollbar){
+    html{scrollbar-width:thin;scrollbar-color:#95718a #241b30}
+  }
 }
