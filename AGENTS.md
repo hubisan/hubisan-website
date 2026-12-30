@@ -22,8 +22,8 @@ Eine kleine persönliche statische Website, direkt über GitHub Pages betreibbar
 - Keine Titelbilder, keine Ortsbezüge, kein grosser Hero-Bereich, kein Domainname im Header.
 - Kompakter Header mit «Hubisan» und klassischer Navigation auf gleicher Höhe. «Hubisan» in Bronze, Navigation in Fraunces.
 - Grosses kupferfarbenes H-Logo hinter dem Header, leicht nach links versetzt und mit oberem Abstand. Nach unten in den ersten Abschnitt auslaufend. Gewählter Effekt: D – Prismenglas. Kein Vergleichs-Switcher, keine zusätzlichen Linien um das Logo.
-- Fraunces für Projektnamen, Texte und Navigation. Schriftgrössen mit sinnvollen Maximalwerten begrenzen. Dezenter dunkler Textschatten, insbesondere vor dem Logo, für Tiefe und bessere Lesbarkeit.
-- Abschnittstitel deutlich vom Fliesstext unterscheiden: serifenlose, leicht gesperrte Grossbuchstaben in `#E5A371`.
+- Fraunces für sämtliche Texte, Navigation, Projektnamen, Metadaten und Footer. Schriftgrössen mit sinnvollen Maximalwerten begrenzen. Abschnittstitel bilden die serifenlose Ausnahme. Leicht transparente, farblich kompensierte Schriftfarben lassen die Hintergrundtextur dezent durchscheinen. Feiner dunkler Textschatten mit kleinem Versatz, grossem Blur und niedriger Deckkraft für Tiefe und gute Lesbarkeit.
+- Abschnittstitel deutlich vom Fliesstext unterscheiden: serifenlose, leicht gesperrte Grossbuchstaben mit dem Kupferton `#E5A371` als visuelle Farbreferenz.
 - Reihenfolge: Projekte, Über mich, Kontakt. Keine Linie unter der Navigation. Kräftigere Trennlinie vor jedem Abschnittstitel, dünne Linien darunter und zwischen Projektzeilen, mit Abstand vor neuen Abschnitten.
 - Aufklappbare Projektbeschreibungen, klare Lesbarkeit auch mobil. Aktuelle Farben und Abstände sind im CSS festgehalten.
 
