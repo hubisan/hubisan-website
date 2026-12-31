@@ -16,12 +16,30 @@ Im Browser http://localhost:8000 öffnen.
 
 - `index.html` – Inhalte und semantischer Seitenaufbau
 - `assets/css/style.css` – Layout, Farbverlauf, Typografie und responsives Design
-- `assets/js/logo.js` – feste Prismenglas-Verzerrung des Logos
+- `assets/js/backdrop.js` – hält den Farbverlauf auf der Höhe der zugeklappten Seite
+- `assets/logo/logo-art.png` – das H mit fester Prismenglas-Verzerrung, gerendert mit `tools/render-logo.html`
+- `tools/render-logo.html` – erzeugt `logo-art.png` neu (siehe unten)
 - `assets/textures/` – lokale Papierkörnung und gröbere, unregelmässige Fasern
 - `assets/fonts/` – lokale Fraunces-Schriftdateien mit SIL Open Font License
 - `assets/logo/original.webp` – Originalvorlage des Logos
 
 Es sind keine Build-Werkzeuge, Paketinstallationen, externen Schriften oder CDNs nötig.
+
+## Logo neu rendern
+
+Die Prismenglas-Verzerrung des H wird nicht im Browser der Besucher berechnet,
+sondern einmal als Bild gespeichert. Nach einer Änderung an Form, Farbe oder
+Effekt in `tools/render-logo.html`:
+
+1. Lokalen Server starten (siehe oben) und http://localhost:8000/tools/render-logo.html öffnen.
+2. Auf «logo-art.png herunterladen» klicken und die Datei nach `assets/logo/logo-art.png` kopieren.
+3. In `index.html` die Versionsnummer `?v=` beim Bild ergänzen oder erhöhen, damit Browser das neue Bild laden.
+
+## Animationen
+
+Parallax des H und Aufklappen der Projekte sind reines CSS. Browser ohne
+Unterstützung (Parallax: Firefox vor 159) zeigen die Seite ohne Bewegung.
+Die Parallax läuft bewusst auch bei «Bewegung reduzieren» im System.
 
 ## GitHub Pages
 
