@@ -110,10 +110,10 @@ nav{width:100%;justify-content:center;gap:clamp(14px,5vw,24px);padding-left:0}
 /* Standard OpenType ligatures, including on elements using the font shorthand. */
 html,body,.brand,nav,h1,h2,strong,.info p,small,footer{font-variant-ligatures:common-ligatures}
 
-/* Parallax on the decorative H: 800px of scroll move it 250px (150px on small
-   screens). Browsers without scroll-driven animations show it still. */
-@keyframes logo-parallax{to{transform:translateY(250px)}}
-@keyframes logo-parallax-compact{to{transform:translateY(150px)}}
+/* Decorative H: compensate 525px (475px on compact screens) per 800px scroll,
+   halving its former apparent viewport speed. */
+@keyframes logo-parallax{to{transform:translateY(525px)}}
+@keyframes logo-parallax-compact{to{transform:translateY(475px)}}
 #logo-art{animation:logo-parallax 1ms linear both;animation-timeline:scroll(root);animation-range:0 800px}
 @media(max-width:760px){#logo-art{animation-name:logo-parallax-compact}}
 /* A restrained parallax: the badge follows the scroll a little longer
