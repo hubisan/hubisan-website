@@ -1,6 +1,6 @@
-// Use the same short duration for all in-page navigation, regardless of distance.
+// Scroll algorithm from relaxedbaby.ch: cover one third of the remaining distance per frame.
 (() => {
-  const DURATION = 300;
+  const SCROLL_DIVISOR = 3;
   let frame = 0;
   function cancelScroll() {
     if (frame) cancelAnimationFrame(frame);
@@ -17,12 +17,13 @@
     const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     const to = Math.max(0, Math.min(max, from + target.getBoundingClientRect().top - padding));
     if (Math.abs(to - from) < 1) return;
-    const start = performance.now();
-    function tick(now) {
-      const t = Math.min(1, (now - start) / DURATION);
-      const eased = 1 - Math.pow(1 - t, 4);
-      window.scrollTo(0, from + (to - from) * eased);
-      if (t < 1) frame = requestAnimationFrame(tick);
+    let current = from;
+    function tick() {
+      const remaining = to - current;
+      const step = Math.max(Math.floor(Math.abs(remaining) / SCROLL_DIVISOR), 1);
+      current = Math.abs(remaining) <= step ? to : current + Math.sign(remaining) * step;
+      window.scrollTo(0, current);
+      if (current !== to) frame = requestAnimationFrame(tick);
       else {
         frame = 0;
         if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
