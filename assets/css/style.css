@@ -322,3 +322,39 @@ header:has(>.nav-row){view-transition-name:site-header}
 /* Keep the archive scroll timeline active and the search field stable,
    even when live filtering reduces the list to zero matches. */
 .archive-view .project-archive{min-height:100vh}
+
+/* Shared header baseline: the first section rule aligns across Home, Projects
+   and project details. The formula mirrors the original logo header spacing. */
+:root{
+  --site-header-top:24px;
+  --site-header-gap:16px;
+  --site-header-bottom:25px;
+  --site-nav-font:clamp(17px,1.75vw,21px);
+  --site-nav-extra:0px;
+  --site-header-height:calc(var(--site-header-top) + 400px + var(--site-header-gap) - 30px + 24px + 1.35 * var(--site-nav-font) + var(--site-nav-extra) + var(--site-header-bottom));
+  --project-nav-height:64px;
+}
+@media(max-width:760px){
+  :root{--site-header-top:22px;--site-header-gap:14px;--site-header-bottom:24px;--site-nav-font:17px}
+}
+@media(max-width:600px){
+  :root{--site-nav-font:clamp(15px,4vw,17px);--site-nav-extra:38px}
+  .nav-row{grid-template-rows:38px auto}
+}
+@media(max-width:480px){:root{--site-header-gap:12px}}
+@media(max-width:360px){:root{--site-nav-font:14px}}
+header:has(>.nav-row):not(.logo-left){height:var(--site-header-height);flex-shrink:0}
+header.project-header:not(.project-header-fade){
+  height:calc(var(--site-header-height) - var(--project-nav-height));
+  flex-shrink:0;
+  padding:40px 0 12px;
+  gap:0;
+}
+header.project-header:not(.project-header-fade)>.project-cover{
+  width:100%;height:100%;min-height:0;object-fit:cover;
+}
+.project-page>.page-top{
+  height:var(--project-nav-height);
+  margin-bottom:0;
+  padding-bottom:24px;
+}
