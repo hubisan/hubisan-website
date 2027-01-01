@@ -5,7 +5,7 @@
   const cards = [...section.querySelectorAll('.project')];
   const form = section.querySelector('.project-tools');
   const search = section.querySelector('#project-search');
-  const filter = section.querySelector('.project-filter');
+  const filter = section.querySelector('#project-label-filter');
   const empty = section.querySelector('.project-empty');
   const tags = [...section.querySelectorAll('.project-tag')];
   const params = new URL(location.href).searchParams;
@@ -32,9 +32,7 @@
       if (tag.dataset.tag === activeTag) tag.setAttribute('aria-current', 'true');
       else tag.removeAttribute('aria-current');
     }
-    const active = tags.find(tag => tag.dataset.tag === activeTag);
-    filter.hidden = !active;
-    filter.textContent = active ? active.textContent + ' ×' : '';
+    filter.value = activeTag;
     empty.hidden = matching.length !== 0;
   }
   function update() { apply(); updateUrl(); }
@@ -47,6 +45,6 @@
     update();
     if (tag.closest('.project').hidden) search.focus({preventScroll:true});
   });
-  filter.addEventListener('click', () => { activeTag = ''; update(); search.focus({preventScroll:true}); });
+  filter.addEventListener('change', () => { activeTag = filter.value; update(); });
   apply();
 })();
