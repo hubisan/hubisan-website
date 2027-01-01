@@ -20,7 +20,7 @@ a{color:inherit;text-decoration:none}
 header,nav,.brand,.label,summary,footer{display:flex;align-items:center}
 header,footer,.label{justify-content:space-between}
 header{position:relative;flex-direction:column;justify-content:flex-start;gap:16px;padding:24px 0 25px;min-height:0}
-.brand{position:relative;z-index:1;display:block;width:clamp(116px,15vw,160px);line-height:0}
+.brand{position:relative;z-index:0;display:block;width:clamp(116px,15vw,160px);line-height:0}
 /* Keep the H crisp: soften only the circular perimeter and clip texture to the badge. */
 .badge-art{position:relative;display:block;isolation:isolate;--badge-mask:radial-gradient(circle closest-side at 49.2% 48.8%,#000 85%,transparent 90%);mask-image:var(--badge-mask);-webkit-mask-image:var(--badge-mask)}
 .brand img{display:block;width:100%;height:auto}
@@ -119,9 +119,15 @@ html,body,.brand,nav,h1,h2,strong,.info p,small,footer{font-variant-ligatures:co
 @keyframes logo-parallax-compact{to{transform:translateY(150px)}}
 #logo-art{animation:logo-parallax 1ms linear both;animation-timeline:scroll(root);animation-range:0 800px}
 @media(max-width:760px){#logo-art{animation-name:logo-parallax-compact}}
-/* The foreground badge scrolls slightly more slowly than the page. */
-@keyframes badge-parallax{to{transform:translateY(72px)}}
-.brand{animation:badge-parallax 1ms linear both;animation-timeline:scroll(root);animation-range:0 800px}
+/* Move the badge behind the page contents, down to the profile section.
+   Use the complete scroll range so the effect also works on short pages. */
+@keyframes badge-parallax{
+  0%{transform:translateY(0);opacity:1}
+  45%{opacity:.8}
+  100%{transform:translateY(var(--badge-travel,570px));opacity:.4}
+}
+.brand{animation:badge-parallax 1ms linear both;animation-timeline:scroll(root);animation-range:0% 100%}
+@media(max-width:760px){.brand{--badge-travel:435px}}
 @media print{#logo-art,.brand{animation:none}}
 
 /* Disclosure height animation in 100ms: the grid row grows from 0fr to 1fr.

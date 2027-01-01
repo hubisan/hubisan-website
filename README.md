@@ -41,7 +41,7 @@ Effekt in `tools/render-logo.html`:
 
 ## Animationen
 
-Parallax des H und Aufklappen der Projekte sind reines CSS. Browser ohne
+Parallax des Hintergrund-H, des runden Signets und Aufklappen der Projekte sind reines CSS. Das Signet wandert über die gesamte Scrollstrecke hinter den Bereich «Über mich» und wird dabei dezent transparenter. Browser ohne
 Unterstützung (Parallax: Firefox vor 159) zeigen die Seite ohne Bewegung.
 Die Parallax läuft bewusst auch bei «Bewegung reduzieren» im System.
 
