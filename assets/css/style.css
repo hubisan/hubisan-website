@@ -319,9 +319,6 @@ header:has(>.nav-row){view-transition-name:site-header}
 @media(max-width:480px){.project-pagination{gap:3px}.pagination-control{min-width:34px;padding:6px 7px}}
 @media(forced-colors:active){.pagination-control[aria-current="page"]{border:1px solid Highlight;color:Highlight}}
 
-/* Live filtering changes document height on every keystroke. Keep the archive
-   header out of the root scroll timeline and preserve enough scroll range for
-   the search field to stay in place, including when there are zero matches. */
-.archive-view{overflow-anchor:none}
-.archive-view .brand{animation:none;transform:none}
+/* Keep the archive scroll timeline active and the search field stable,
+   even when live filtering reduces the list to zero matches. */
 .archive-view .project-archive{min-height:100vh}
