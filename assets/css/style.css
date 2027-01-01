@@ -119,15 +119,11 @@ html,body,.brand,nav,h1,h2,strong,.info p,small,footer{font-variant-ligatures:co
 @keyframes logo-parallax-compact{to{transform:translateY(150px)}}
 #logo-art{animation:logo-parallax 1ms linear both;animation-timeline:scroll(root);animation-range:0 800px}
 @media(max-width:760px){#logo-art{animation-name:logo-parallax-compact}}
-/* Move the badge behind the page contents, down to the profile section.
-   Use the complete scroll range so the effect also works on short pages. */
-@keyframes badge-parallax{
-  0%{transform:translateY(0);opacity:1}
-  45%{opacity:.8}
-  100%{transform:translateY(var(--badge-travel,570px));opacity:.4}
-}
-.brand{animation:badge-parallax 1ms linear both;animation-timeline:scroll(root);animation-range:0% 100%}
-@media(max-width:760px){.brand{--badge-travel:435px}}
+/* A restrained parallax: the badge follows the scroll a little longer
+   without moving independently into the content. */
+@keyframes badge-parallax{to{transform:translateY(var(--badge-travel,180px))}}
+.brand{animation:badge-parallax 1ms linear both;animation-timeline:scroll(root);animation-range:0 800px}
+@media(max-width:760px){.brand{--badge-travel:130px}}
 @media print{#logo-art,.brand{animation:none}}
 
 /* Disclosure height animation in 100ms: the grid row grows from 0fr to 1fr.
