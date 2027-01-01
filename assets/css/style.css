@@ -13,7 +13,7 @@ body:before{background:
  linear-gradient(180deg,#25140ed9 0px,#341c1280 calc(var(--backdrop-height,100%) * .28),transparent calc(var(--backdrop-height,100%) * .65),#1a111a99 var(--backdrop-height,100%)),
  linear-gradient(90deg,#80512c,#55311e 13%,#402219 50%,#55311e 87%,#80512c)}
 body:after{opacity:var(--paper-texture-opacity);mix-blend-mode:screen;background:var(--paper-texture);background-size:var(--paper-texture-size)}
-header,main,footer{width:min(84%,1100px);margin:0 auto}
+header,main,footer,.background-h-inner{width:min(84%,1100px);margin:0 auto}
 main,footer{position:relative;z-index:1}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--mint);outline-offset:4px}
@@ -23,6 +23,9 @@ header{position:relative;flex-direction:column;justify-content:flex-start;gap:16
 .brand{position:relative;z-index:0;display:block;width:400px;flex:none;line-height:0}
 .brand img{display:block;width:100%;height:auto}
 header:not(.logo-left) nav{margin-top:-30px}
+/* Clip the decorative layer at the actual document edge, not the viewport. */
+.background-h{position:absolute;inset:0;overflow:hidden;overflow:clip;pointer-events:none;z-index:-1}
+.background-h-inner{position:relative;height:100%}
 #logo-art{position:absolute;left:-13%;top:500px;width:min(670px,84vw);height:auto;opacity:.30;pointer-events:none;z-index:-1}
 header{isolation:auto}
 nav{position:relative;z-index:1;gap:clamp(18px,4vw,54px);font:400 clamp(17px,1.75vw,21px)/1.35 Fraunces,Georgia,serif;text-shadow:var(--text-shadow)}
@@ -62,7 +65,7 @@ footer{padding:24px 0;margin-top:auto}
 .horizon:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse min(40vw,430px) 45px at 50% 115%,#529f91ba 0%,#306e70a6 32%,#1f465b65 56%,transparent 100%);filter:blur(5px)}
 @media(max-width:760px){body:before{background-size:108% 100%;background-position:center}}
 @media(max-width:760px){
-header,main,footer{width:89%}
+header,main,footer,.background-h-inner{width:89%}
 header{padding:22px 0 24px;gap:14px}
 #logo-art{left:-16%;top:500px;width:min(650px,103vw)}
 nav{gap:16px;font-size:17px}
@@ -112,10 +115,10 @@ nav{width:100%;justify-content:center;gap:clamp(14px,5vw,24px);padding-left:0}
 /* Standard OpenType ligatures, including on elements using the font shorthand. */
 html,body,.brand,nav,h1,h2,strong,.info p,small,footer{font-variant-ligatures:common-ligatures}
 
-/* Decorative H: compensate 525px (475px on compact screens) per 800px scroll,
-   halving its former apparent viewport speed. */
-@keyframes logo-parallax{to{transform:translateY(525px)}}
-@keyframes logo-parallax-compact{to{transform:translateY(475px)}}
+/* Decorative H: compensate 387.5px (312.5px on compact screens) per 800px scroll,
+   a midpoint between the original and the half-speed parallax. */
+@keyframes logo-parallax{to{transform:translateY(387.5px)}}
+@keyframes logo-parallax-compact{to{transform:translateY(312.5px)}}
 #logo-art{animation:logo-parallax 1ms linear both;animation-timeline:scroll(root);animation-range:0 800px}
 @media(max-width:760px){#logo-art{animation-name:logo-parallax-compact}}
 /* A restrained parallax: the badge follows the scroll a little longer
