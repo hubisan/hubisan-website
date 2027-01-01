@@ -189,8 +189,8 @@ header.project-header-fade{overflow:visible;padding-bottom:24px}
 /* A quiet language switch on the same navigation row. */
 .nav-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;width:100%;position:relative;z-index:1}
 .nav-row nav{grid-column:2}
-.language-switch{grid-column:1;justify-self:start;align-self:center;color:var(--mint-text);font:400 13px/1.4 Fraunces,Georgia,serif;letter-spacing:.07em;padding:8px 2px;white-space:nowrap}
-.language-switch:hover{color:var(--cream-text)}
+.language-switch{grid-column:1;justify-self:start;align-self:center;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#b3aab90c;color:#aaa1b0;font:400 13px/1.4 Fraunces,Georgia,serif;letter-spacing:.07em;white-space:nowrap;transition:background-color .2s,color .2s}
+.language-switch:hover,.language-switch:focus-visible{color:var(--copper-text);background:#e5a37120}
 @media(max-width:480px){.nav-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}.nav-row nav{grid-column:1;width:100%;gap:clamp(8px,3vw,16px);font-size:clamp(15px,4vw,17px)}.language-switch{grid-column:2}}
 /* Search and filters are progressive enhancements; all cards remain in HTML. */
 #projekte [hidden]{display:none!important}
