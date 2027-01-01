@@ -171,3 +171,12 @@ header.project-header{padding-top:24px;padding-bottom:24px;gap:0}
 
 /* Temporary diagnostic: disable both parallax layers without changing their layout. */
 #logo-art,.brand{animation:none;transform:none}
+
+/* Temporary diagnostic: disable the paper/pigment texture layers. */
+body:after{display:none}
+@media (forced-colors:none){
+  @supports ((background-clip:text) or (-webkit-background-clip:text)){
+    nav a,h1,h2,.project-link strong,.project-link span,small,.project-description p,#profil p>span,#kontakt a,.project-back,.project-body p,footer>span,footer a{background:none;color:var(--ink,var(--cream-text));-webkit-text-fill-color:currentColor;filter:none;text-shadow:var(--text-shadow)}
+  }
+  html::-webkit-scrollbar-track{background:#241b30}
+}
