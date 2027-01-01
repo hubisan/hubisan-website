@@ -25,9 +25,9 @@ Im Browser http://localhost:8000 öffnen.
 
 Es sind keine Build-Werkzeuge, Paketinstallationen, externen Schriften oder CDNs nötig.
 
-## Header-Logo: Designvergleich
+## Header-Logo: aktueller Designstand
 
-Die runde Variante ist der Standard. Mit `?logo=hex` am Ende der Seiten-URL wird das Sechseck angezeigt (`?logo=round` für den Kreis). Beide Signets sind lokal gespeichert, mittig ausgerichtet und ersetzen für diesen Designversuch den Schriftzug. Das dekorative Hintergrund-H beginnt weiter unten.
+Das runde Signet ist mittig angeordnet und ersetzt den Schriftzug. Das grosse dekorative Hintergrund-H ist für diesen Designversuch ausgeblendet. Die Sechseckvariante und das H-Hintergrundbild bleiben als Assets erhalten.
 
 ## Logo neu rendern
 
