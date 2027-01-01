@@ -51,7 +51,7 @@ h1,h2 {
 .project-card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 46% 50%,rgba(130,191,183,.12),rgba(130,191,183,.025));mask-image:linear-gradient(to right,#000 0%,#000 75%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 0%,#000 75%,transparent 100%);opacity:0;transition:opacity .25s ease}
 .project-card:hover::before,.project-card:focus-visible::before{opacity:1}
 .project-link{gap:clamp(16px,3vw,42px);padding:21px 0}
-.project-link strong{flex:1;min-width:0;color:var(--mint-text);font-size:clamp(21px,2.6vw,26px)}
+.project-link strong{flex:1;min-width:0;color:var(--mint-text);font-size:clamp(21px,2.6vw,26px);line-height:1.4;padding-block:.04em .12em}
 .project-link span:not(.project-arrow){width:20%;font-size:17px}
 .project-link small,.label small,.project-meta small{font-size:15px;flex-shrink:0}
 .project-arrow{color:var(--mint-text);font-size:24px;line-height:1;width:1em;text-align:right}
@@ -180,3 +180,6 @@ header.project-header-fade{overflow:visible;padding-bottom:24px}
 @keyframes project-art-parallax{to{transform:translateY(180px)}}
 @media(max-width:760px){@keyframes project-art-parallax{to{transform:translateY(130px)}}}
 @media print{.project-header-fade .project-cover{animation:none}}
+
+/* Language-aware hyphenation; leave navigation and email addresses intact. */
+.project-description p,.project-body p,#profil p>span,.project-link strong,.project-page h1{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
