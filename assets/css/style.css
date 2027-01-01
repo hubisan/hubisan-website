@@ -120,11 +120,11 @@ nav{width:100%;justify-content:center;gap:clamp(14px,5vw,24px);padding-left:0}
 /* Standard OpenType ligatures, including on elements using the font shorthand. */
 html,body,.brand,nav,h1,h2,strong,.info p,small,footer{font-variant-ligatures:common-ligatures}
 
-/* Decorative H: compensate 387.5px (312.5px on compact screens) per 800px scroll,
-   a midpoint between the original and the half-speed parallax. */
-@keyframes logo-parallax{to{transform:translateY(387.5px)}}
-@keyframes logo-parallax-compact{to{transform:translateY(312.5px)}}
-#logo-art{animation:logo-parallax 1ms linear both;animation-timeline:scroll(root);animation-range:0 800px}
+/* Decorative H: retain the original speed but extend the travel to 3000px
+   so the H leaves the viewport before the animation stops. */
+@keyframes logo-parallax{to{transform:translateY(1453.125px)}}
+@keyframes logo-parallax-compact{to{transform:translateY(1171.875px)}}
+#logo-art{animation:logo-parallax 1ms linear both;animation-timeline:scroll(root);animation-range:0 3000px}
 @media(max-width:760px){#logo-art{animation-name:logo-parallax-compact}}
 /* A restrained parallax: the badge follows the scroll a little longer
    without moving independently into the content. */
@@ -216,8 +216,8 @@ header.project-header-fade{overflow:visible;padding-bottom:24px}
 @media(max-width:760px){.project-link{grid-template-columns:auto minmax(0,1fr) auto auto;row-gap:3px}.project-link .project-tag{grid-column:2/4;grid-row:2;font-size:14px}.project-link small:nth-of-type(2){grid-column:3;grid-row:1}.project-link .project-arrow{grid-column:4;grid-row:1}.project-tools{gap:10px}}
 
 /* Reusable tooltip, available on hover and keyboard focus. */
-.tooltip-anchor{position:relative;grid-column:1;grid-row:1;justify-self:start;align-self:center;display:inline-flex;align-items:center;z-index:5}
-.tooltip{position:absolute;bottom:calc(100% + 5px);left:0;z-index:6;white-space:nowrap;background:#35293c url("../textures/paper-grain.webp") repeat;color:var(--cream-text);font:400 13px/1.4 Fraunces,Georgia,serif;letter-spacing:0;padding:8px 12px;border-radius:3px;box-shadow:0 5px 14px #0c071960;opacity:0;visibility:hidden;transform:translateY(3px);transition:opacity .15s ease,transform .15s ease,visibility .15s;pointer-events:none}
+.tooltip-anchor{position:absolute;top:40px;right:0;display:inline-flex;align-items:center;z-index:5}
+.tooltip{position:absolute;bottom:calc(100% + 5px);right:0;z-index:6;white-space:nowrap;background:#35293c url("../textures/paper-grain.webp") repeat;color:var(--cream-text);font:400 13px/1.4 Fraunces,Georgia,serif;letter-spacing:0;padding:8px 12px;border-radius:3px;box-shadow:0 5px 14px #0c071960;opacity:0;visibility:hidden;transform:translateY(3px);transition:opacity .15s ease,transform .15s ease,visibility .15s;pointer-events:none}
 .tooltip-anchor:hover .tooltip,.tooltip-anchor:focus-within .tooltip{opacity:1;visibility:visible;transform:translateY(0)}
 
 /* Transparent underlined search field, with visible label and separate submit icon. */
@@ -291,10 +291,9 @@ nav [aria-current="page"]{color:var(--copper-text);--ink:var(--copper-text)}
 /* Home and archive share the same header; only Home has a language control. */
 .nav-row nav{grid-column:2;grid-row:1}
 .nav-row .page-brand{grid-column:3;grid-row:1;justify-self:end}
-@media(max-width:600px){
+@media(max-width:660px){
   .nav-row{grid-template-columns:1fr 1fr;gap:0}
-  .nav-row .tooltip-anchor{grid-column:1;grid-row:1;justify-self:start}
-  .nav-row .page-brand{grid-column:2;grid-row:1}
+  .nav-row .page-brand{grid-column:1/-1;grid-row:1;justify-self:center;font-size:26px}
   .nav-row nav{grid-column:1/-1;grid-row:2;justify-content:center;width:100%;gap:clamp(9px,4vw,24px);font-size:clamp(15px,4vw,17px)}
 }
 @media(max-width:360px){.nav-row nav{gap:9px;font-size:14px}}
@@ -338,7 +337,7 @@ header:has(>.nav-row){view-transition-name:site-header}
 @media(max-width:760px){
   :root{--site-header-top:22px;--site-header-gap:14px;--site-header-bottom:24px;--site-nav-font:17px}
 }
-@media(max-width:600px){
+@media(max-width:660px){
   :root{--site-nav-font:clamp(15px,4vw,17px);--site-nav-extra:38px}
   .nav-row{grid-template-rows:38px auto}
 }
@@ -359,7 +358,14 @@ header.project-header:not(.project-header-fade)>.project-cover{
   margin-bottom:0;
   padding-bottom:var(--site-header-bottom);
 }
-@media(max-width:600px){
+@media(max-width:660px){
   .project-page>.page-top{grid-template-rows:38px 1fr;row-gap:0}
-  .project-page>.page-top>.project-back,.project-page>.page-top>.page-brand{grid-row:1}
+  .project-page>.page-top>.project-back{grid-row:2}
+  .project-page>.page-top>.page-brand{grid-column:1/-1;grid-row:1;justify-self:center;font-size:26px}
 }
+
+/* A compact, accessible Home link, with the same active copper state. */
+nav .home-nav-link{display:inline-flex;align-items:center;justify-content:center;min-width:24px;background:none;color:var(--cream-text);-webkit-text-fill-color:currentColor}
+.home-nav-link svg{width:20px;height:min(20px,1.35em);display:block;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+nav .home-nav-link:hover{color:var(--mint-text)}
+nav .home-nav-link[aria-current="page"]{color:var(--copper-text)}
