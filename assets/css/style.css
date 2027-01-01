@@ -5,14 +5,14 @@
 @font-face{font-family:Fraunces;src:url("../fonts/Fraunces_400Regular.ttf") format("truetype");font-display:swap}
 @font-face{font-family:Fraunces;src:url("../fonts/Fraunces_400Regular_Italic.ttf") format("truetype");font-style:italic;font-display:swap}
 *{box-sizing:border-box}
-:root{--cream:#fff0db;--mint:#98e7d5;--copper:#e5a371;--rule:#aa98b064;--rule-strong:#c1a9c38c;--cream-text:var(--cream);--mint-text:var(--mint);--copper-text:var(--copper);--text-shadow:0 1px 13px rgb(12 7 19 / .44);color-scheme:dark;scroll-padding-top:16px}
+:root{--cream:#fff0db;--mint:#98e7d5;--copper:#e5a371;--rule:#aa98b064;--rule-strong:#c1a9c38c;--cream-text:var(--cream);--mint-text:var(--mint);--copper-text:var(--copper);--text-shadow:0 1px 13px rgb(12 7 19 / .44);--paper-texture:url("../textures/fibers.svg") repeat,url("../textures/paper-grain.svg") repeat;--paper-texture-size:1100px 1300px,240px 240px;--paper-texture-opacity:.58;color-scheme:dark;scroll-padding-top:16px}
 body{position:relative;display:flex;flex-direction:column;overflow-x:clip;margin:0;min-height:100vh;color:var(--cream-text);background:#120e1a;font:16px/1.5 Fraunces,Georgia,serif;text-shadow:var(--text-shadow);isolation:isolate}
 body:before,body:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
 body:before{background:
  radial-gradient(ellipse 89% calc(var(--backdrop-height,100%) * .71) at 50% calc(var(--backdrop-height,100%) * .57),#0b0910 0%,#120d18 37%,#1c1429 52%,#282044 66%,#3c2033 80%,transparent 100%),
  linear-gradient(180deg,#25140ed9 0px,#341c1280 calc(var(--backdrop-height,100%) * .28),transparent calc(var(--backdrop-height,100%) * .65),#1a111a99 var(--backdrop-height,100%)),
  linear-gradient(90deg,#80512c,#55311e 13%,#402219 50%,#55311e 87%,#80512c)}
-body:after{opacity:.58;mix-blend-mode:screen;background:url("../textures/fibers.svg") repeat,url("../textures/paper-grain.svg") repeat;background-size:1100px 1300px,240px 240px}
+body:after{opacity:var(--paper-texture-opacity);mix-blend-mode:screen;background:var(--paper-texture);background-size:var(--paper-texture-size)}
 header,main,footer{width:min(84%,1100px);margin:0 auto}
 main,footer{position:relative;z-index:1}
 a{color:inherit;text-decoration:none}
@@ -21,7 +21,10 @@ header,nav,.brand,.label,summary,footer{display:flex;align-items:center}
 header,footer,.label{justify-content:space-between}
 header{position:relative;flex-direction:column;justify-content:flex-start;gap:16px;padding:24px 0 25px;min-height:0}
 .brand{position:relative;z-index:1;display:block;width:clamp(116px,15vw,160px);line-height:0}
-.brand img{display:block;width:100%;height:auto;mask-image:url("../textures/badge-edge.svg");mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-image:url("../textures/badge-edge.svg");-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat}
+/* Keep the H crisp: soften only the circular perimeter and clip texture to the badge. */
+.badge-art{position:relative;display:block;isolation:isolate;--badge-mask:radial-gradient(circle closest-side at 49.2% 48.8%,#000 85%,transparent 90%);mask-image:var(--badge-mask);-webkit-mask-image:var(--badge-mask)}
+.brand img{display:block;width:100%;height:auto}
+.badge-art:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--paper-texture-opacity);mix-blend-mode:screen;background:var(--paper-texture);background-size:var(--paper-texture-size);background-position:center}
 #logo-art{position:absolute;left:-13%;top:275px;width:min(670px,84vw);height:auto;opacity:.78;pointer-events:none;z-index:-1}
 header{isolation:auto}
 nav{position:relative;z-index:1;gap:clamp(18px,4vw,54px);font:400 clamp(17px,1.75vw,21px)/1.35 Fraunces,Georgia,serif;text-shadow:var(--text-shadow)}

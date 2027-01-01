@@ -27,7 +27,7 @@ Es sind keine Build-Werkzeuge, Paketinstallationen, externen Schriften oder CDNs
 
 ## Header-Logo: aktueller Designstand
 
-Das runde kupferfarbene Signet ist mittig angeordnet. Eine unregelmässige, weiche Maske (`assets/textures/badge-edge.svg`) lässt den Kreisrand in den Seitenhintergrund auslaufen. Das grosse dekorative Hintergrund-H ist wieder sichtbar, mit `top: 275px`. Die anderen Logo-Assets bleiben erhalten.
+Das runde kupferfarbene Signet ist mittig angeordnet. Eine gleichmässige weiche CSS-Radialmaske blendet den Kreisrand aus; dieselben Papiertexturen wie im Seitenhintergrund liegen als CSS-Überlagerung auf dem Signet. Das grosse dekorative Hintergrund-H ist wieder sichtbar, mit `top: 275px`. Die anderen Logo-Assets bleiben erhalten.
 
 ## Logo neu rendern
 
