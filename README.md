@@ -17,6 +17,8 @@ Im Browser http://localhost:8000 öffnen.
 - `index.html` – Inhalte und semantischer Seitenaufbau
 - `assets/css/style.css` – Layout, Farbverlauf, Typografie und responsives Design
 - `projekte/` – einzelne Projekt-Unterseiten
+- `assets/projects/` – generierte Beispielbilder der Projektseiten (vor Veröffentlichung ersetzen)
+- `assets/js/navigation.js` – Sprungnavigation mit fixer Dauer und Rückkehr zur Übersicht über den Browserverlauf
 - `assets/logo/logo-art.png` – das H mit fester Prismenglas-Verzerrung, gerendert mit `tools/render-logo.html`
 - `tools/render-logo.html` – erzeugt `logo-art.png` neu (siehe unten)
 - `assets/textures/` – lokale Papierkörnung und gröbere, unregelmässige Fasern
