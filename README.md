@@ -27,7 +27,7 @@ Es sind keine Build-Werkzeuge, Paketinstallationen, externen Schriften oder CDNs
 
 ## Header-Logo: aktueller Designstand
 
-Das runde kupferfarbene Signet ist standardmässig mittig angeordnet. Für den Designvergleich stehen die kräftigere Orange–Petrol-Variante (`?logo=orange`) und die linke Position (`?position=left`) zur Verfügung. Die Kombination `?logo=orange&position=left` zeigt Orange–Petrol links. Das grosse dekorative Hintergrund-H bleibt ausgeblendet. Alle bisherigen Logo-Assets bleiben erhalten.
+Das runde kupferfarbene Signet ist mittig angeordnet. Eine unregelmässige, weiche Maske (`assets/textures/badge-edge.svg`) lässt den Kreisrand in den Seitenhintergrund auslaufen. Das grosse dekorative Hintergrund-H ist wieder sichtbar, mit `top: 275px`. Die anderen Logo-Assets bleiben erhalten.
 
 ## Logo neu rendern
 

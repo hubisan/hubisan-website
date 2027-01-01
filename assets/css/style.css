@@ -21,8 +21,8 @@ header,nav,.brand,.label,summary,footer{display:flex;align-items:center}
 header,footer,.label{justify-content:space-between}
 header{position:relative;flex-direction:column;justify-content:flex-start;gap:16px;padding:24px 0 25px;min-height:0}
 .brand{position:relative;z-index:1;display:block;width:clamp(116px,15vw,160px);line-height:0}
-.brand img{display:block;width:100%;height:auto}
-#logo-art{position:absolute;left:-13%;top:136px;width:min(670px,84vw);height:auto;opacity:.78;pointer-events:none;z-index:-1}
+.brand img{display:block;width:100%;height:auto;mask-image:url("../textures/badge-edge.svg");mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-image:url("../textures/badge-edge.svg");-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat}
+#logo-art{position:absolute;left:-13%;top:275px;width:min(670px,84vw);height:auto;opacity:.78;pointer-events:none;z-index:-1}
 header{isolation:auto}
 nav{position:relative;z-index:1;gap:clamp(18px,4vw,54px);font:400 clamp(17px,1.75vw,21px)/1.35 Fraunces,Georgia,serif;text-shadow:var(--text-shadow)}
 main{isolation:isolate}
@@ -62,7 +62,7 @@ footer{padding:24px 0;margin-top:auto}
 header,main,footer{width:89%}
 header{padding:22px 0 24px;gap:14px}
 .brand{width:120px}
-#logo-art{left:-16%;top:124px;width:min(650px,103vw)}
+#logo-art{left:-16%;top:275px;width:min(650px,103vw)}
 nav{gap:16px;font-size:17px}
 .label,.info h2{padding:19px 0}
 summary span,.label small{display:none}
@@ -74,7 +74,7 @@ details p{margin-left:26px;font-size:16px}
 @media(max-width:480px){
 header{gap:12px;padding-bottom:24px}
 nav{width:100%;justify-content:center;gap:clamp(14px,5vw,24px);padding-left:0}
-#logo-art{top:124px;left:-22%;width:128vw}
+#logo-art{top:275px;left:-22%;width:128vw}
 summary{gap:9px}
 summary strong{font-size:20px}
 }
