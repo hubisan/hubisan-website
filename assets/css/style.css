@@ -25,7 +25,7 @@ header{position:relative;flex-direction:column;justify-content:flex-start;gap:16
 .badge-art{position:relative;display:block;isolation:isolate;--badge-mask:radial-gradient(circle closest-side at 49.2% 48.8%,#000 85%,transparent 90%);mask-image:var(--badge-mask);-webkit-mask-image:var(--badge-mask)}
 .brand img{display:block;width:100%;height:auto}
 .badge-art:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--paper-texture-opacity);mix-blend-mode:screen;background:var(--paper-texture);background-size:var(--paper-texture-size);background-position:center}
-#logo-art{position:absolute;left:-13%;top:275px;width:min(670px,84vw);height:auto;opacity:.78;pointer-events:none;z-index:-1}
+#logo-art{position:absolute;left:-13%;top:275px;width:min(670px,84vw);height:auto;opacity:.30;pointer-events:none;z-index:-1}
 header{isolation:auto}
 nav{position:relative;z-index:1;gap:clamp(18px,4vw,54px);font:400 clamp(17px,1.75vw,21px)/1.35 Fraunces,Georgia,serif;text-shadow:var(--text-shadow)}
 main{isolation:isolate}
