@@ -27,7 +27,7 @@ Es sind keine Build-Werkzeuge, Paketinstallationen, externen Schriften oder CDNs
 
 ## Header-Logo: aktueller Designstand
 
-Das runde kupferfarbene Signet ist mittig angeordnet. Das Bild `assets/logo/badge-round-expanded.webp` enthält den bis auf 0 % auslaufenden Rand und wird bis 200 px breit angezeigt. Das bisherige `badge-round.webp` bleibt erhalten. Das grosse dekorative Hintergrund-H ist wieder sichtbar, mit `top: 275px`. Die anderen Logo-Assets bleiben erhalten.
+Das runde kupferfarbene Signet ist mittig angeordnet. Das Bild `assets/logo/badge-round-expanded.webp` enthält den bis auf 0 % auslaufenden Rand und wird fest 400 px breit (auch mobil) angezeigt. Das bisherige `badge-round.webp` bleibt erhalten. Das grosse dekorative Hintergrund-H ist wieder sichtbar, mit `top: 500px`. Die anderen Logo-Assets bleiben erhalten.
 
 ## Logo neu rendern
 
@@ -41,7 +41,7 @@ Effekt in `tools/render-logo.html`:
 
 ## Animationen
 
-Parallax des Hintergrund-H und des runden Signets sind reines CSS. Die Projektbeschreibungen sind immer sichtbar und die Titel verlinken eigene Unterseiten. Das Signet scrollt etwas langsamer als die Seite, ohne zusätzliche Transparenzanimation. Browser ohne
+Parallax des Hintergrund-H und des runden Signets sind reines CSS. Die Projektbeschreibungen sind immer sichtbar und die gesamten Projektblöcke verlinken eigene Unterseiten. Das Signet scrollt etwas langsamer als die Seite, ohne zusätzliche Transparenzanimation. Browser ohne
 Unterstützung (Parallax: Firefox vor 159) zeigen die Seite ohne Bewegung.
 Die Parallax läuft bewusst auch bei «Bewegung reduzieren» im System.
 
