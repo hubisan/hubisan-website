@@ -8,9 +8,11 @@
 :root{--cream:#fff0db;--mint:#98e7d5;--copper:#e5a371;--rule:#aa98b064;--rule-strong:#c1a9c38c;--cream-text:var(--cream);--mint-text:var(--mint);--copper-text:var(--copper);--text-shadow:0 1px 13px rgb(12 7 19 / .44);--paper-texture:url("../textures/fibers.webp") repeat,url("../textures/paper-grain.webp") repeat;--paper-texture-size:1100px 1300px,240px 240px;color-scheme:dark;scroll-padding-top:16px}
 body{position:relative;display:flex;flex-direction:column;overflow-x:clip;margin:0;min-height:100vh;color:var(--cream-text);background:#120e1a;font:16px/1.5 Fraunces,Georgia,serif;text-shadow:var(--text-shadow);isolation:isolate}
 body:before,body:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
-body:before{background:
- radial-gradient(ellipse 89% calc(var(--backdrop-height,100%) * .71) at 50% calc(var(--backdrop-height,100%) * .57),#0b0910 0%,#120d18 37%,#1c1429 52%,#282044 66%,#3c2033 80%,transparent 100%),
- linear-gradient(180deg,#25140ed9 0px,#341c1280 calc(var(--backdrop-height,100%) * .28),transparent calc(var(--backdrop-height,100%) * .65),#1a111a99 var(--backdrop-height,100%)),
+/* A shared, document-anchored colour field: never scale it to the amount of content. */
+body:before{--backdrop-height:max(1700px,100vh);background:
+ linear-gradient(180deg,transparent 0,transparent calc(var(--backdrop-height) * .82),#171322 var(--backdrop-height)),
+ radial-gradient(ellipse 89% calc(var(--backdrop-height) * .71) at 50% calc(var(--backdrop-height) * .57),#0b0910 0%,#120d18 37%,#1c1429 52%,#282044 66%,#3c2033 80%,transparent 100%),
+ linear-gradient(180deg,#25140ed9 0px,#341c1280 calc(var(--backdrop-height) * .28),transparent calc(var(--backdrop-height) * .65),#1a111a99 var(--backdrop-height)),
  linear-gradient(90deg,#80512c,#55311e 13%,#402219 50%,#55311e 87%,#80512c)}
 body:after{background:var(--paper-texture);background-size:var(--paper-texture-size)}
 header,main,footer,.background-h-inner{width:min(84%,1100px);margin:0 auto}
@@ -65,7 +67,7 @@ h1,h2 {
 footer{padding:24px 0;margin-top:auto}
 .horizon{height:clamp(36px,5vw,68px);position:relative;overflow:hidden}
 .horizon:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse min(40vw,430px) 45px at 50% 115%,#529f91ba 0%,#306e70a6 32%,#1f465b65 56%,transparent 100%);filter:blur(5px)}
-@media(max-width:760px){body:before{background-size:108% 100%;background-position:center}}
+@media(max-width:760px){body:before{--backdrop-height:max(1900px,100vh);background-size:108% 100%;background-position:center}}
 @media(max-width:760px){
 header,main,footer,.background-h-inner{width:89%}
 header{padding:22px 0 24px;gap:14px}
@@ -226,7 +228,10 @@ header.project-header-fade{overflow:visible;padding-bottom:24px}
 .search-submit{display:grid;place-items:center;width:36px;height:36px;flex:none;border:0;background:transparent;color:var(--mint-text);cursor:pointer}
 .search-icon{position:relative;display:block;width:13px;height:13px;border:1.5px solid currentColor;border-radius:50%;margin-right:3px}
 .search-icon::after{content:"";width:6px;height:1.5px;position:absolute;right:-5px;bottom:-2px;background:currentColor;transform:rotate(45deg);transform-origin:left center}
-.project-archive{padding-top:clamp(30px,5vw,64px);padding-bottom:48px}
+.project-archive{padding-top:16px;padding-bottom:48px}
+.archive-emblem{display:block;width:180px;margin:0 auto 8px;line-height:0}
+.archive-emblem img{display:block;width:100%;height:auto}
+@media(max-width:760px){.archive-emblem{width:150px;margin-bottom:4px}}
 #projekte[data-view="home"] h1 a:hover{color:var(--mint-text)}
 .projects-more{display:inline-block}
 .project-date{font:400 15px/1.4 Fraunces,Georgia,serif;color:var(--mint-text);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -240,9 +245,6 @@ header.project-header-fade{overflow:visible;padding-bottom:24px}
 @media(forced-colors:active){.project-tag{border:1px solid LinkText;color:LinkText}.project-date-updated,.project-date-separator{color:CanvasText}}
 @media(max-width:760px){.project-link .project-date{grid-column:3;grid-row:1;font-size:13px}.project-dates{font-size:13px}}
 
-/* Stable viewport-relative gradient on the searchable archive. */
-body.archive-view:before{position:fixed;--backdrop-height:100vh}
-body.archive-view:after{position:fixed}
 /* Compact navigation/brand row on the archive and project details. */
 .page-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;margin-bottom:24px}
 .page-top .project-back{margin:0;justify-self:start;grid-column:1}
