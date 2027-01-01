@@ -10,11 +10,25 @@ Im Repository-Verzeichnis ausführen:
 python3 -m http.server 8000
 ```
 
-Im Browser http://localhost:8000 öffnen.
+Im Browser öffnen:
+
+http://127.0.0.1:8000/
+
+Für einen direkt anklickbaren Link ohne Klammern im Terminal:
+
+```bash
+printf '%s\n' 'http://127.0.0.1:8000/'
+python3 -m http.server 8000
+```
 
 ## Struktur
 
-- `index.html` – Inhalte und semantischer Seitenaufbau
+- `index.html` – englische Startseite (Standard)
+- `de/index.html` – deutsche Startseite
+- `de/projekte/` – deutsche Projekt-Unterseiten
+- `assets/js/language.js` – Sprache auf der Startseite anhand Browser und gespeicherter Auswahl
+- `assets/js/projects.js` – Suche, Kategorienfilter und weitere Projekte
+- `docs/sop-index.md`, `docs/sop-projects.md` – verbindliche Anleitungen zur KI-gestützten Inhaltspflege
 - `assets/css/style.css` – Layout, Farbverlauf, Typografie und responsives Design
 - `projekte/` – einzelne Projekt-Unterseiten
 - `assets/projects/` – generierte Beispielbilder der Projektseiten und Varianten (vor Veröffentlichung ersetzen)
