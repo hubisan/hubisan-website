@@ -67,7 +67,7 @@ h1,h2 {
 #kontakt a{font-size:clamp(24px,3.5vw,36px);font-style:italic;overflow-wrap:anywhere}
 footer{padding:24px 0;margin-top:auto}
 .horizon{height:var(--horizon-height);flex:none;position:static}
-.horizon:after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(var(--arc-bottom),max(0px,calc(100% - var(--bottom-arc-start))));pointer-events:none;z-index:-1;background-position:center bottom;mask-image:linear-gradient(transparent 0%,#000 42%,#000 100%)}
+.horizon:after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(var(--arc-bottom),max(0px,calc(100% - var(--bottom-arc-start))));pointer-events:none;z-index:-1;background-position:center calc(0px - var(--arc-top));mask-image:linear-gradient(transparent 0px,#000 calc(var(--arc-bottom) * .42))}
 .horizon:before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--horizon-height);pointer-events:none;z-index:0;background:radial-gradient(ellipse min(40vw,430px) 45px at 50% 115%,#529f91ba 0%,#306e70a6 32%,#1f465b65 56%,transparent 100%);filter:blur(5px);clip-path:inset(0)}
 @media(max-width:760px){body{--backdrop-height:max(2250px,100vh);--arc-width:108%}}
 @media(max-width:760px){
