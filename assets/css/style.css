@@ -51,14 +51,16 @@ h1,h2 {
 .project-card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 46% 50%,rgba(130,191,183,.12),rgba(130,191,183,.025));mask-image:linear-gradient(to right,#000 0%,#000 75%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 0%,#000 75%,transparent 100%);opacity:0;transition:opacity .25s ease}
 .project-card:hover::before,.project-card:focus-visible::before{opacity:1}
 .project-link{gap:clamp(16px,3vw,42px);padding:21px 0}
-.project-link strong{flex:1;font-size:clamp(21px,2.6vw,26px)}
-.project-link span:not(.project-arrow){width:20%;font-size:15px}
-.project-arrow{color:var(--copper-text);font-size:24px;line-height:1;width:1em;text-align:right}
+.project-link strong{flex:1;min-width:0;color:var(--mint-text);font-size:clamp(21px,2.6vw,26px)}
+.project-link span:not(.project-arrow){width:20%;font-size:17px}
+.project-link small,.label small,.project-meta small{font-size:15px;flex-shrink:0}
+.project-arrow{color:var(--mint-text);font-size:24px;line-height:1;width:1em;text-align:right}
 .project-card:hover .project-arrow,.project-card:focus-visible .project-arrow{color:var(--mint-text)}
 
-.project-description p{max-width:56ch;padding:0 0 26px;margin-left:calc(clamp(16px,3vw,42px) + 18px);font-size:17px}
+.project-description p{max-width:78ch;padding:0 0 26px;margin-left:calc(clamp(16px,3vw,42px) + 18px);font-size:17px}
 .info h2{padding:24px 0}
 .info p{font-size:clamp(22px,2.65vw,30px);line-height:1.28;letter-spacing:-.03em;padding:30px 6% 22px 24%}
+#profil p>span{display:block;max-width:78ch}
 #kontakt a{font-size:clamp(24px,3.5vw,36px);font-style:italic;overflow-wrap:anywhere}
 footer{padding:24px 0;margin-top:auto}
 .horizon{height:clamp(36px,5vw,68px);position:relative;overflow:hidden}
@@ -72,7 +74,8 @@ nav{gap:16px;font-size:17px}
 .label,.info h2{padding:19px 0}
 .project-link span:not(.project-arrow),.label small{display:none}
 .project-link{padding:18px 0;gap:12px}
-.project-link small,footer{font-size:11px}
+.project-link small,.label small,.project-meta small{font-size:14px}
+footer{font-size:11px}
 .info p{padding:22px 0 20px}
 .project-description p{margin-left:26px;font-size:16px}
 }
@@ -100,7 +103,7 @@ nav{width:100%;justify-content:center;gap:clamp(14px,5vw,24px);padding-left:0}
     
   }
   h1,h2{--ink:var(--copper-text)}
-  small,nav a:hover,footer a:hover,.project-back:hover,#kontakt a:hover,.project-card:hover strong,.project-card:focus-visible strong{--ink:var(--mint-text)}
+  small,.project-link strong,.project-link .project-arrow,nav a:hover,footer a:hover,.project-back:hover,#kontakt a:hover,.project-card:hover strong,.project-card:focus-visible strong{--ink:var(--mint-text)}
 }
 @media (forced-colors:active), print{
   nav a,h1,h2,.project-link strong,.project-link span,small,.project-description p,#profil p>span,#kontakt a,.project-back,.project-body p,footer>span,footer a{
@@ -159,7 +162,7 @@ header.logo-left{flex-direction:row;justify-content:space-between;align-items:ce
 .project-page .label{align-items:baseline;gap:20px}
 .project-page h1{font-size:clamp(28px,4.8vw,48px)}
 .project-body{border-top:1px solid var(--rule);padding:32px 0 64px}
-.project-body p{max-width:58ch;font-size:clamp(20px,2.6vw,28px);line-height:1.45}
+.project-body p{max-width:78ch;font-size:clamp(20px,2.6vw,28px);line-height:1.45}
 .project-meta{display:flex;gap:18px;margin:0 0 24px}
 .project-page + footer{margin-top:auto}
 @media(max-width:760px){.project-page .label small{display:block}.project-body{padding:24px 0 48px}}
