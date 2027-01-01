@@ -168,3 +168,6 @@ header.logo-left{flex-direction:row;justify-content:space-between;align-items:ce
 header.project-header{padding-top:24px;padding-bottom:24px;gap:0}
 .project-cover{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover}
 @media(max-width:760px){header.project-header{padding-top:16px;padding-bottom:20px}.project-cover{aspect-ratio:2/1}}
+
+/* Temporary diagnostic: disable both parallax layers without changing their layout. */
+#logo-art,.brand{animation:none;transform:none}
