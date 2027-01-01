@@ -16,7 +16,7 @@ Im Browser http://localhost:8000 öffnen.
 
 - `index.html` – Inhalte und semantischer Seitenaufbau
 - `assets/css/style.css` – Layout, Farbverlauf, Typografie und responsives Design
-- `assets/js/backdrop.js` – hält den Farbverlauf auf der Höhe der zugeklappten Seite
+- `projekte/` – einzelne Projekt-Unterseiten
 - `assets/logo/logo-art.png` – das H mit fester Prismenglas-Verzerrung, gerendert mit `tools/render-logo.html`
 - `tools/render-logo.html` – erzeugt `logo-art.png` neu (siehe unten)
 - `assets/textures/` – lokale Papierkörnung und gröbere, unregelmässige Fasern
@@ -27,7 +27,7 @@ Es sind keine Build-Werkzeuge, Paketinstallationen, externen Schriften oder CDNs
 
 ## Header-Logo: aktueller Designstand
 
-Das runde kupferfarbene Signet ist mittig angeordnet. Eine gleichmässige weiche CSS-Radialmaske blendet den Kreisrand aus; dieselben Papiertexturen wie im Seitenhintergrund liegen als CSS-Überlagerung auf dem Signet. Das grosse dekorative Hintergrund-H ist wieder sichtbar, mit `top: 275px`. Die anderen Logo-Assets bleiben erhalten.
+Das runde kupferfarbene Signet ist mittig angeordnet. Das Bild `assets/logo/badge-round-expanded.webp` enthält den bis auf 0 % auslaufenden Rand und wird bis 200 px breit angezeigt. Das bisherige `badge-round.webp` bleibt erhalten. Das grosse dekorative Hintergrund-H ist wieder sichtbar, mit `top: 275px`. Die anderen Logo-Assets bleiben erhalten.
 
 ## Logo neu rendern
 
@@ -41,7 +41,7 @@ Effekt in `tools/render-logo.html`:
 
 ## Animationen
 
-Parallax des Hintergrund-H, des runden Signets und Aufklappen der Projekte sind reines CSS. Das Signet scrollt etwas langsamer als die Seite, ohne zusätzliche Transparenzanimation. Browser ohne
+Parallax des Hintergrund-H und des runden Signets sind reines CSS. Die Projektbeschreibungen sind immer sichtbar und die Titel verlinken eigene Unterseiten. Das Signet scrollt etwas langsamer als die Seite, ohne zusätzliche Transparenzanimation. Browser ohne
 Unterstützung (Parallax: Firefox vor 159) zeigen die Seite ohne Bewegung.
 Die Parallax läuft bewusst auch bei «Bewegung reduzieren» im System.
 
