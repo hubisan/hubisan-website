@@ -21,7 +21,7 @@ Im Browser http://localhost:8000 öffnen.
 - `assets/js/navigation.js` – Sprungnavigation mit dem Algorithmus von relaxedbaby.ch (ein Drittel der verbleibenden Distanz pro Frame) und Rückkehr zur Übersicht über den Browserverlauf
 - `assets/logo/logo-art.png` – das H mit fester Prismenglas-Verzerrung, gerendert mit `tools/render-logo.html`
 - `tools/render-logo.html` – erzeugt `logo-art.png` neu (siehe unten)
-- `assets/textures/` – lokale Papierkörnung und gröbere, unregelmässige Fasern
+- `assets/textures/` – gerasterte, verlustfreie WebP-Texturkacheln für Papier, Fasern und Pigment; SVG-Quellen bleiben erhalten
 - `assets/fonts/` – lokale Fraunces-Schriftdateien mit SIL Open Font License
 - `assets/logo/original.webp` – Originalvorlage des Logos
 

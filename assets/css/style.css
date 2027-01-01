@@ -5,14 +5,14 @@
 @font-face{font-family:Fraunces;src:url("../fonts/Fraunces_400Regular.ttf") format("truetype");font-display:swap}
 @font-face{font-family:Fraunces;src:url("../fonts/Fraunces_400Regular_Italic.ttf") format("truetype");font-style:italic;font-display:swap}
 *{box-sizing:border-box}
-:root{--cream:#fff0db;--mint:#98e7d5;--copper:#e5a371;--rule:#aa98b064;--rule-strong:#c1a9c38c;--cream-text:var(--cream);--mint-text:var(--mint);--copper-text:var(--copper);--text-shadow:0 1px 13px rgb(12 7 19 / .44);--paper-texture:url("../textures/fibers.svg") repeat,url("../textures/paper-grain.svg") repeat;--paper-texture-size:1100px 1300px,240px 240px;--paper-texture-opacity:.58;color-scheme:dark;scroll-padding-top:16px}
+:root{--cream:#fff0db;--mint:#98e7d5;--copper:#e5a371;--rule:#aa98b064;--rule-strong:#c1a9c38c;--cream-text:var(--cream);--mint-text:var(--mint);--copper-text:var(--copper);--text-shadow:0 1px 13px rgb(12 7 19 / .44);--paper-texture:url("../textures/fibers.webp") repeat,url("../textures/paper-grain.webp") repeat;--paper-texture-size:1100px 1300px,240px 240px;color-scheme:dark;scroll-padding-top:16px}
 body{position:relative;display:flex;flex-direction:column;overflow-x:clip;margin:0;min-height:100vh;color:var(--cream-text);background:#120e1a;font:16px/1.5 Fraunces,Georgia,serif;text-shadow:var(--text-shadow);isolation:isolate}
 body:before,body:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
 body:before{background:
  radial-gradient(ellipse 89% calc(var(--backdrop-height,100%) * .71) at 50% calc(var(--backdrop-height,100%) * .57),#0b0910 0%,#120d18 37%,#1c1429 52%,#282044 66%,#3c2033 80%,transparent 100%),
  linear-gradient(180deg,#25140ed9 0px,#341c1280 calc(var(--backdrop-height,100%) * .28),transparent calc(var(--backdrop-height,100%) * .65),#1a111a99 var(--backdrop-height,100%)),
  linear-gradient(90deg,#80512c,#55311e 13%,#402219 50%,#55311e 87%,#80512c)}
-body:after{opacity:var(--paper-texture-opacity);mix-blend-mode:screen;background:var(--paper-texture);background-size:var(--paper-texture-size)}
+body:after{background:var(--paper-texture);background-size:var(--paper-texture-size)}
 header,main,footer,.background-h-inner{width:min(84%,1100px);margin:0 auto}
 main,footer{position:relative;z-index:1}
 a{color:inherit;text-decoration:none}
@@ -89,7 +89,7 @@ nav{width:100%;justify-content:center;gap:clamp(14px,5vw,24px);padding-left:0}
   nav a,h1,h2,.project-link strong,.project-link span,small,.project-description p,#profil p>span,#kontakt a,.project-back,.project-body p,footer>span,footer a{
     --ink:var(--cream-text);
     background-color:var(--ink);
-    background-image:url("../textures/ink-grain.svg");
+    background-image:url("../textures/ink-grain.webp");
     background-size:180px 180px;
     background-repeat:repeat;
     -webkit-background-clip:text;
@@ -97,7 +97,7 @@ nav{width:100%;justify-content:center;gap:clamp(14px,5vw,24px);padding-left:0}
     color:transparent;
     -webkit-text-fill-color:transparent;
     text-shadow:none;
-    filter:drop-shadow(0 1px 8px rgb(12 7 19 / .38));
+    
   }
   h1,h2{--ink:var(--copper-text)}
   small,nav a:hover,footer a:hover,.project-back:hover,#kontakt a:hover,.project-card:hover strong,.project-card:focus-visible strong{--ink:var(--mint-text)}
@@ -133,7 +133,7 @@ html,body,.brand,nav,h1,h2,strong,.info p,small,footer{font-variant-ligatures:co
 @media (forced-colors:none){
   @supports selector(::-webkit-scrollbar){
     html::-webkit-scrollbar{width:10px;height:10px}
-    html::-webkit-scrollbar-track{background:url("../textures/paper-grain.svg") repeat,#241b30}
+    html::-webkit-scrollbar-track{background:url("../textures/paper-grain.webp") repeat,#241b30}
     html::-webkit-scrollbar-thumb{
       background:linear-gradient(180deg,#95718a,#785e79);
       border:2px solid #241b30;
@@ -169,14 +169,11 @@ header.project-header{padding-top:24px;padding-bottom:24px;gap:0}
 .project-cover{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover}
 @media(max-width:760px){header.project-header{padding-top:16px;padding-bottom:20px}.project-cover{aspect-ratio:2/1}}
 
-/* Temporary diagnostic: disable both parallax layers without changing their layout. */
-#logo-art,.brand{animation:none;transform:none}
-
-/* Temporary diagnostic: disable the paper/pigment texture layers. */
-body:after{display:none}
-@media (forced-colors:none){
-  @supports ((background-clip:text) or (-webkit-background-clip:text)){
-    nav a,h1,h2,.project-link strong,.project-link span,small,.project-description p,#profil p>span,#kontakt a,.project-back,.project-body p,footer>span,footer a{background:none;color:var(--ink,var(--cream-text));-webkit-text-fill-color:currentColor;filter:none;text-shadow:var(--text-shadow)}
-  }
-  html::-webkit-scrollbar-track{background:#241b30}
-}
+/* Raster textures already contain their alpha: no SVG filters or full-page blend layer. */
+/* The two transparent project artworks retain their actual image proportions. */
+header.project-header-fade{overflow:visible;padding-bottom:24px}
+.project-header-fade .project-cover{width:min(100%,900px);height:auto;aspect-ratio:auto;object-fit:contain;animation:project-art-parallax 1ms linear both;animation-timeline:scroll(root);animation-range:0 800px}
+.project-header-circle .project-cover{width:400px;max-width:none;flex:none}
+@keyframes project-art-parallax{to{transform:translateY(180px)}}
+@media(max-width:760px){@keyframes project-art-parallax{to{transform:translateY(130px)}}}
+@media print{.project-header-fade .project-cover{animation:none}}
