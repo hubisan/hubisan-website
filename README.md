@@ -7,12 +7,12 @@ Persönliche, statische Website. Der Stand ist ein Designentwurf mit Platzhalter
 Im Repository-Verzeichnis ausführen:
 
 ```bash
-python3 serve.py
+make serve
 ```
 
 http://127.0.0.1:8000/
 
-Der Server gibt diese URL ohne Klammern auf einer separaten Zeile aus. Optional einen anderen Port als Argument übergeben, z. B. `python3 serve.py 8080`. Er lauscht standardmässig nur lokal.
+Der Server gibt diese URL ohne Klammern auf einer separaten Zeile aus. Optional einen anderen Port angeben, z. B. `make serve PORT=8080`. Alternativ funktioniert weiterhin `python3 serve.py 8080`. Er lauscht standardmässig nur lokal.
 
 ## Struktur
 
@@ -57,15 +57,24 @@ Die Parallax läuft bewusst auch bei «Bewegung reduzieren» im System.
 
 ## GitHub Pages
 
-Sobald die Platzhalter ersetzt sind:
+`main` ist der Entwicklungsbranch, `gh-pages` der separate Veröffentlichungsbranch. Ein Push auf `main` soll keine neue Veröffentlichung auslösen. Es ist kein Build-Schritt nötig.
+
+### Einmalige Konfiguration
 
 1. Unter **Settings → Pages** als Quelle **Deploy from a branch** auswählen.
-2. Branch `main`, Ordner `/ (root)` auswählen und speichern.
-3. Nach erfolgreicher Veröffentlichung bei Bedarf die eigene Domain unter **Custom domain** konfigurieren und die DNS-Einträge entsprechend den GitHub-Anweisungen anpassen.
+2. Branch `gh-pages`, Ordner `/ (root)` auswählen und speichern.
+3. Bei Bedarf die eigene Domain konfigurieren. Eine `CNAME`-Datei für die eigene Domain auf `main` mitpflegen, damit der Veröffentlichungsbranch nicht durch separate Änderungen auseinanderläuft.
 4. HTTPS aktivieren, sobald die Domain validiert ist.
-
-Solange Pages nicht aktiviert ist, bleibt die Website unveröffentlicht. Die Dateien in diesem Repository sind öffentlich.
 
 [GitHub Pages – offizielle Anleitung](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-Die Beispielprojekte, Beschreibungen, Beispieldaten und Kontaktadresse müssen vor Veröffentlichung geprüft und ersetzt werden. Neun ausdrücklich als Test gekennzeichnete Morgenlicht-Kopien dienen der Prüfung der Projektübersicht und werden vor Veröffentlichung aus beiden Sprachen entfernt.
+### Bewusst veröffentlichen
+
+```bash
+git pull --ff-only
+make deploy
+```
+
+`make deploy` veröffentlicht nur einen sauberen, committed und mit `origin/main` synchronisierten Stand von `main`, indem dieser Commit per Fast-Forward auf `gh-pages` gepusht wird. Keine uncommitted Dateien, kein Force-Push. GitHub Pages übernimmt anschliessend die Veröffentlichung, sofern die einmalige Konfiguration aktiv ist. `gh-pages` nicht direkt bearbeiten. Bei auseinanderlaufenden Branches stoppt der Push; die Ursache prüfen, nicht einfach überschreiben.
+
+Die 42 ausdrücklich als Test gekennzeichneten Projekte bleiben vorerst erhalten und werden bei einer Testveröffentlichung mit veröffentlicht. Vor der endgültigen öffentlichen Freigabe die Testprojekte entfernen sowie Beispieltexte, Bilder, Datumsangaben und Kontaktadresse prüfen und ersetzen. Das Repository ist öffentlich; auch `noindex` verhindert keinen Zugriff auf Testseiten.
