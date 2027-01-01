@@ -10,7 +10,7 @@ body{position:relative;display:flex;flex-direction:column;overflow-x:clip;margin
 body:before,body:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
 /* Two independently anchored crops of the original colour field, joined by
    a dark middle that can grow with the document. No arc is stretched. */
-body{--backdrop-height:max(2050px,100vh);--arc-width:100%;--arc-top:calc(var(--backdrop-height) * .57);--arc-bottom:calc(var(--backdrop-height) * .43);--bottom-arc-start:1000px;--horizon-height:clamp(36px,5vw,68px);--arc-colours:radial-gradient(ellipse 89% calc(var(--backdrop-height) * .71) at 50% calc(var(--backdrop-height) * .57),#0b0910 0%,#120d18 37%,#1c1429 52%,#282044 66%,#3c2033 80%,transparent 100%),
+body{--backdrop-height:max(2050px,100vh);--arc-width:100%;--arc-top:calc(var(--backdrop-height) * .57);--arc-bottom:calc(var(--backdrop-height) * .43);--bottom-arc-start:1300px;--horizon-height:clamp(36px,5vw,68px);--arc-colours:radial-gradient(ellipse 89% calc(var(--backdrop-height) * .71) at 50% calc(var(--backdrop-height) * .57),#0b0910 0%,#120d18 37%,#1c1429 52%,#282044 66%,#3c2033 80%,transparent 100%),
  linear-gradient(180deg,#25140ed9 0px,#341c1280 calc(var(--backdrop-height) * .28),transparent calc(var(--backdrop-height) * .65),#1a111a99 var(--backdrop-height)),
  linear-gradient(90deg,#80512c,#55311e 13%,#402219 50%,#55311e 87%,#80512c)}
 body:before,.horizon:after{background-image:var(--arc-colours);background-size:var(--arc-width) var(--backdrop-height);background-repeat:no-repeat}
