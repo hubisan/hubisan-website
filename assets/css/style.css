@@ -331,8 +331,9 @@ header:has(>.nav-row){view-transition-name:site-header}
   --site-header-bottom:25px;
   --site-nav-font:clamp(17px,1.75vw,21px);
   --site-nav-extra:0px;
-  --site-header-height:calc(var(--site-header-top) + 400px + var(--site-header-gap) - 30px + 24px + 1.35 * var(--site-nav-font) + var(--site-nav-extra) + var(--site-header-bottom));
-  --project-nav-height:64px;
+  --site-nav-row-height:calc(24px + 1.35 * var(--site-nav-font));
+  --project-nav-height:calc(var(--site-nav-row-height) + var(--site-nav-extra) + var(--site-header-bottom));
+  --site-header-height:calc(var(--site-header-top) + 400px + var(--site-header-gap) - 30px + var(--project-nav-height));
 }
 @media(max-width:760px){
   :root{--site-header-top:22px;--site-header-gap:14px;--site-header-bottom:24px;--site-nav-font:17px}
@@ -356,5 +357,9 @@ header.project-header:not(.project-header-fade)>.project-cover{
 .project-page>.page-top{
   height:var(--project-nav-height);
   margin-bottom:0;
-  padding-bottom:24px;
+  padding-bottom:var(--site-header-bottom);
+}
+@media(max-width:600px){
+  .project-page>.page-top{grid-template-rows:38px 1fr;row-gap:0}
+  .project-page>.page-top>.project-back,.project-page>.page-top>.page-brand{grid-row:1}
 }
