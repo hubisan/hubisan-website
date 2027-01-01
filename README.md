@@ -7,27 +7,21 @@ Persönliche, statische Website. Der Stand ist ein Designentwurf mit Platzhalter
 Im Repository-Verzeichnis ausführen:
 
 ```bash
-python3 -m http.server 8000
+python3 serve.py
 ```
-
-Im Browser öffnen:
 
 http://127.0.0.1:8000/
 
-Für einen direkt anklickbaren Link ohne Klammern im Terminal:
-
-```bash
-printf '%s\n' 'http://127.0.0.1:8000/'
-python3 -m http.server 8000
-```
+Der Server gibt diese URL ohne Klammern auf einer separaten Zeile aus. Optional einen anderen Port als Argument übergeben, z. B. `python3 serve.py 8080`. Er lauscht standardmässig nur lokal.
 
 ## Struktur
 
 - `index.html` – englische Startseite (Standard)
 - `de/index.html` – deutsche Startseite
+- `projekte/index.html` und `de/projekte/index.html` – vollständige Projektübersicht mit Suche und Kategorienfilter
 - `de/projekte/` – deutsche Projekt-Unterseiten
 - `assets/js/language.js` – Sprache auf der Startseite anhand Browser und gespeicherter Auswahl
-- `assets/js/projects.js` – Suche, Kategorienfilter und weitere Projekte
+- `assets/js/projects.js` – Live-Suche und Kategorienfilter auf der Projektübersicht
 - `docs/sop-index.md`, `docs/sop-projects.md` – verbindliche Anleitungen zur KI-gestützten Inhaltspflege
 - `assets/css/style.css` – Layout, Farbverlauf, Typografie und responsives Design
 - `projekte/` – einzelne Projekt-Unterseiten
@@ -74,4 +68,4 @@ Solange Pages nicht aktiviert ist, bleibt die Website unveröffentlicht. Die Dat
 
 [GitHub Pages – offizielle Anleitung](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-Die Beispielprojekte, Beschreibungen und Kontaktadresse müssen vor der Veröffentlichung geprüft und ersetzt werden.
+Die Beispielprojekte, Beschreibungen, Beispieldaten und Kontaktadresse müssen vor Veröffentlichung geprüft und ersetzt werden. Neun ausdrücklich als Test gekennzeichnete Morgenlicht-Kopien dienen der Prüfung der Projektübersicht und werden vor Veröffentlichung aus beiden Sprachen entfernt.

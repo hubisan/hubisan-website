@@ -212,3 +212,27 @@ header.project-header-fade{overflow:visible;padding-bottom:24px}
 .project-tag:hover,.project-tag[aria-pressed="true"]{color:var(--mint-text);text-decoration-color:var(--mint-text)}
 .project-tag:disabled{cursor:default;text-decoration:none}
 @media(max-width:760px){.project-link{grid-template-columns:auto minmax(0,1fr) auto auto;row-gap:3px}.project-link .project-tag{grid-column:2/4;grid-row:2;font-size:14px}.project-link small:nth-of-type(2){grid-column:3;grid-row:1}.project-link .project-arrow{grid-column:4;grid-row:1}.project-tools{gap:10px}}
+
+/* Reusable tooltip, available on hover and keyboard focus. */
+.tooltip-anchor{position:relative;grid-column:3;justify-self:end;align-self:center;display:inline-flex;align-items:center;z-index:5}
+.tooltip{position:absolute;top:calc(100% + 5px);right:0;z-index:6;white-space:nowrap;background:#35293c url("../textures/paper-grain.webp") repeat;color:var(--cream-text);font:400 13px/1.4 Fraunces,Georgia,serif;letter-spacing:0;padding:8px 12px;border-bottom:1px solid var(--copper-text);border-radius:3px;box-shadow:0 5px 14px #0c071960;opacity:0;visibility:hidden;transform:translateY(-3px);transition:opacity .15s ease,transform .15s ease,visibility .15s;pointer-events:none}
+.tooltip-anchor:hover .tooltip,.tooltip-anchor:focus-within .tooltip{opacity:1;visibility:visible;transform:translateY(0)}
+@media(max-width:480px){.tooltip-anchor{grid-column:2}}
+/* Transparent underlined search field, with visible label and separate submit icon. */
+.project-search{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--rule);position:relative;box-sizing:border-box}
+.project-search:focus-within{border-bottom-color:var(--mint-text);box-shadow:inset 0 -1px var(--mint-text)}
+.project-search input{border:0;min-width:0;flex:1;outline:none;padding:10px 2px;background:transparent;box-shadow:none}
+.project-search input:focus,.project-search input:focus-visible{outline:none;border:0;box-shadow:none}
+.search-submit{display:grid;place-items:center;width:36px;height:36px;flex:none;border:0;background:transparent;color:var(--mint-text);cursor:pointer}
+.search-icon{position:relative;display:block;width:13px;height:13px;border:1.5px solid currentColor;border-radius:50%;margin-right:3px}
+.search-icon::after{content:"";width:6px;height:1.5px;position:absolute;right:-5px;bottom:-2px;background:currentColor;transform:rotate(45deg);transform-origin:left center}
+.project-archive{padding-top:clamp(30px,5vw,64px);padding-bottom:48px}
+#projekte[data-view="home"] h1 a:hover{color:var(--mint-text)}
+.projects-more{display:inline-block}
+.project-date{font:400 15px/1.4 Fraunces,Georgia,serif;color:var(--mint-text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.project-tag[aria-current="true"]{color:var(--mint-text);text-decoration-color:var(--mint-text)}
+.project-page .project-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.project-page .project-meta .project-tag{position:relative;z-index:auto}
+.project-dates{display:flex;gap:12px 24px;flex-wrap:wrap;font-size:14px;color:var(--mint-text)}
+.project-dates span{white-space:nowrap}
+@media(max-width:760px){.project-link .project-date{grid-column:3;grid-row:1;font-size:13px}.project-dates{font-size:13px;gap:8px 18px}}

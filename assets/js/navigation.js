@@ -38,8 +38,10 @@
     const referrer = new URL(document.referrer);
     const destination = new URL(link.href);
     const normalize = path => path.replace(/index\.html$/, '');
+    const allowed = [destination.pathname];
+    if (link.dataset.returnIndex) allowed.push(new URL(link.dataset.returnIndex, location.href).pathname);
     return referrer.origin === destination.origin &&
-      normalize(referrer.pathname) === normalize(destination.pathname);
+      allowed.some(path => normalize(referrer.pathname) === normalize(path));
   }
 
   document.addEventListener('click', event => {
