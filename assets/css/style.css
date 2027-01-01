@@ -44,7 +44,9 @@ h1,h2 {
   color: var(--copper-text);
 }
 .project,.info p,footer{border-top:1px solid var(--rule)}
-.project-card{display:block;cursor:pointer}
+.project-card{position:relative;isolation:isolate;display:block;cursor:pointer;padding-left:20px}
+.project-card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 46% 50%,rgba(130,191,183,.12),rgba(130,191,183,.025));mask-image:linear-gradient(to right,#000 0%,#000 75%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 0%,#000 75%,transparent 100%);opacity:0;transition:opacity .25s ease}
+.project-card:hover::before,.project-card:focus-visible::before{opacity:1}
 .project-link{gap:clamp(16px,3vw,42px);padding:21px 0}
 .project-link strong{flex:1;font-size:clamp(21px,2.6vw,26px)}
 .project-link span:not(.project-arrow){width:20%;font-size:15px}
