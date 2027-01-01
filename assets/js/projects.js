@@ -7,6 +7,111 @@
   const search = section.querySelector('#project-search');
   const filter = section.querySelector('#project-label-filter');
   const empty = section.querySelector('.project-empty');
+  const picker = createLabelPicker(filter);
+  // Keep the native select as the source of options and the form value.
+  function createLabelPicker(select) {
+    const wrapper = select.parentElement;
+    const fieldLabel = wrapper.querySelector('label').textContent;
+    function button(className) {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = className;
+      return el;
+    }
+    function icon(className) {
+      const el = document.createElement('span');
+      el.className = className;
+      el.setAttribute('aria-hidden', 'true');
+      return el;
+    }
+    const trigger = button('label-picker-trigger');
+    const value = document.createElement('span');
+    value.className = 'label-picker-value';
+    trigger.append(value, icon('label-picker-chevron'));
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+    const clear = button('label-picker-clear');
+    clear.setAttribute('aria-label', wrapper.dataset.clearLabel);
+    clear.title = wrapper.dataset.clearLabel;
+    clear.append(icon('label-picker-cross'));
+    const menu = document.createElement('div');
+    menu.id = select.id + '-menu';
+    menu.className = 'label-picker-menu';
+    menu.setAttribute('role', 'listbox');
+    menu.setAttribute('aria-label', fieldLabel);
+    trigger.setAttribute('aria-controls', menu.id);
+    menu.hidden = true;
+    const options = [...select.options].map(option => {
+      const el = button('label-picker-option');
+      el.textContent = option.textContent;
+      el.dataset.value = option.value;
+      el.setAttribute('role', 'option');
+      el.tabIndex = -1;
+      el.addEventListener('click', () => choose(option.value));
+      menu.append(el);
+      return el;
+    });
+    function sync() {
+      const selected = options.find(option => option.dataset.value === select.value) || options[0];
+      value.textContent = selected.textContent;
+      trigger.setAttribute('aria-label', fieldLabel + ': ' + selected.textContent);
+      clear.hidden = !select.value;
+      for (const option of options) option.setAttribute('aria-selected', String(option === selected));
+    }
+    function close(restoreFocus = false) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      wrapper.classList.remove('is-open');
+      trigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) trigger.focus({preventScroll:true});
+    }
+    function open() {
+      menu.hidden = false;
+      wrapper.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+      const selected = options.find(option => option.dataset.value === select.value) || options[0];
+      selected.focus({preventScroll:true});
+    }
+    function choose(next) {
+      select.value = next;
+      close(true);
+      select.dispatchEvent(new Event('change', {bubbles:true}));
+    }
+    trigger.addEventListener('click', () => menu.hidden ? open() : close(true));
+    trigger.addEventListener('keydown', event => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        open();
+      } else if (event.key === 'Escape') close(true);
+    });
+    clear.addEventListener('click', () => {
+      close();
+      trigger.focus({preventScroll:true});
+      choose('');
+    });
+    menu.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { event.preventDefault(); close(true); return; }
+      const index = options.indexOf(document.activeElement);
+      let next;
+      if (event.key === 'ArrowDown') next = Math.min(index + 1, options.length - 1);
+      else if (event.key === 'ArrowUp') next = Math.max(index - 1, 0);
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = options.length - 1;
+      else return;
+      event.preventDefault();
+      options[next].focus({preventScroll:true});
+    });
+    document.addEventListener('pointerdown', event => {
+      if (!wrapper.contains(event.target)) close();
+    });
+    wrapper.addEventListener('focusout', event => {
+      if (!wrapper.contains(event.relatedTarget)) close();
+    });
+    select.hidden = true;
+    wrapper.classList.add('is-enhanced');
+    wrapper.append(trigger, clear, menu);
+    return { sync };
+  }
   const tags = [...section.querySelectorAll('.project-tag')];
   const params = new URL(location.href).searchParams;
   let activeTag = params.get('tag') || '';
@@ -33,6 +138,7 @@
       else tag.removeAttribute('aria-current');
     }
     filter.value = activeTag;
+    picker.sync();
     empty.hidden = matching.length !== 0;
   }
   function update() { apply(); updateUrl(); }
