@@ -308,3 +308,13 @@ header:has(>.nav-row){view-transition-name:site-header}
 @media(prefers-reduced-motion:reduce){
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s}
 }
+
+/* Archive pagination: quiet numerals and the same copper active state as the navigation. */
+.project-pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;width:100%;padding:24px 0 0;border-top:1px solid var(--rule);font:400 16px/1.4 Fraunces,Georgia,serif}
+.pagination-control{display:inline-grid;place-items:center;min-width:40px;min-height:40px;padding:6px 10px;font:inherit;color:var(--cream-text);background:none;border:0;border-radius:4px;cursor:pointer}
+.pagination-control[aria-current="page"]{color:var(--copper-text);background:#e5a37115}
+.pagination-control:not(:disabled):hover{color:var(--mint-text);background:#98e7d514}
+.pagination-control:disabled{opacity:.34;cursor:default}
+.pagination-gap{padding:0 2px;color:var(--cream-text);opacity:.65}
+@media(max-width:480px){.project-pagination{gap:3px}.pagination-control{min-width:34px;padding:6px 7px}}
+@media(forced-colors:active){.pagination-control[aria-current="page"]{border:1px solid Highlight;color:Highlight}}
