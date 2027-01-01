@@ -41,4 +41,4 @@ Eine kleine persönliche statische Website, direkt über GitHub Pages betreibbar
 - Projekt-Unterseiten: [docs/sop-projects.md](docs/sop-projects.md).
 - Der Nutzer liefert normalerweise Rohtext auf Deutsch. KI bearbeitet direkt die beiden HTML-Sprachversionen, übersetzt ins britische Englisch und wahrt die inhaltliche Aussage. Keine Markdown-Inhaltsquelle oder Build-Pipeline einführen.
 
-- Projektübersicht: kompakte Navigation mit «Hubisan» rechts, Such- und Label-Feld nebeneinander, Hintergrundverlauf unabhängig von Trefferzahl. Projekt-Unterseiten: «Hubisan» rechts neben dem Rücklink. DE-Datumsformat z. B. 20. Dez. 2026, EN z. B. 20 Dec 2026.
+- Startseite und Projektübersicht: Navigation Home / Startseite, Projekte, Über mich, Kontakt; aktuelle Seite mit Mint-Schrift und `aria-current="page"` markieren. Projektübersicht: kompakte Navigation mit «Hubisan» rechts, Such- und Label-Feld nebeneinander, Hintergrundverlauf unabhängig von Trefferzahl. Projekt-Unterseiten: «Hubisan» rechts neben dem Rücklink. DE-Datumsformat z. B. 20. Dez. 2026, EN z. B. 20 Dec 2026.

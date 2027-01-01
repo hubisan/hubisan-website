@@ -249,7 +249,7 @@ body.archive-view:after{position:fixed}
 .page-brand{grid-column:3;justify-self:end;color:var(--copper-text);font:italic 700 clamp(20px,2.3vw,28px)/1.4 "Playfair Display",Georgia,serif}
 .page-brand:hover{color:var(--mint-text)}
 .archive-nav{grid-column:2;gap:clamp(14px,2.8vw,32px);font-size:17px;white-space:nowrap}
-.archive-nav [aria-current="page"]{color:var(--mint-text)}
+nav [aria-current="page"]{color:var(--mint-text);--ink:var(--mint-text)}
 .section-link{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px}
 .section-link>span{color:var(--mint-text);font-size:24px;line-height:1}
 .section-link:hover h1{color:var(--mint-text);--ink:var(--mint-text)}
@@ -260,3 +260,9 @@ body.archive-view:after{position:fixed}
 .project-label-filter select option{background:#211a2a;color:var(--cream-text)}
 @media(max-width:760px){.page-top{grid-template-columns:1fr 1fr;gap:10px}.page-brand{grid-column:2;grid-row:1}.archive-nav{grid-column:1/-1;grid-row:2;justify-content:center;width:100%}.project-tools{flex-wrap:nowrap}.project-search,.project-label-filter{flex:1;min-width:0;width:auto}.project-label-filter select{font-size:15px}}
 @media(max-width:360px){.archive-nav{gap:12px;font-size:15px}.page-top .project-back{font-size:14px}}
+
+/* Four navigation links, with room for the language control on narrow screens. */
+.nav-row nav a,.archive-nav a{white-space:nowrap}
+@media(max-width:480px){.nav-row{gap:8px}.nav-row nav{gap:clamp(6px,2.3vw,14px);font-size:clamp(14px,3.8vw,17px)}}
+@media(max-width:360px){.nav-row nav{gap:6px;font-size:14px}}
+@media(min-width:761px) and (max-width:920px){.archive-nav{gap:clamp(10px,1.8vw,17px)}.archive-view .page-top{gap:10px}}
