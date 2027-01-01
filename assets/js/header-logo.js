@@ -1,6 +1,7 @@
-// Two temporary header designs, without a visible switcher.
+// Design comparison, without visible controls on the website itself.
 (() => {
-  if (new URLSearchParams(window.location.search).get("logo") === "hex") {
-    document.getElementById("header-badge").src = "assets/logo/badge-hex.webp";
-  }
+  const params = new URLSearchParams(window.location.search);
+  const badge = document.getElementById("header-badge");
+  if (params.get("logo") === "orange") badge.src = "assets/logo/badge-orange.webp";
+  if (params.get("position") === "left") document.querySelector("header").classList.add("logo-left");
 })();

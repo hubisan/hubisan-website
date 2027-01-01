@@ -27,7 +27,7 @@ Es sind keine Build-Werkzeuge, Paketinstallationen, externen Schriften oder CDNs
 
 ## Header-Logo: aktueller Designstand
 
-Das runde Signet ist mittig angeordnet und ersetzt den Schriftzug. Das grosse dekorative Hintergrund-H ist für diesen Designversuch ausgeblendet. Die Sechseckvariante und das H-Hintergrundbild bleiben als Assets erhalten.
+Das runde kupferfarbene Signet ist standardmässig mittig angeordnet. Für den Designvergleich stehen die kräftigere Orange–Petrol-Variante (`?logo=orange`) und die linke Position (`?position=left`) zur Verfügung. Die Kombination `?logo=orange&position=left` zeigt Orange–Petrol links. Das grosse dekorative Hintergrund-H bleibt ausgeblendet. Alle bisherigen Logo-Assets bleiben erhalten.
 
 ## Logo neu rendern
 
