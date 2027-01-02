@@ -294,9 +294,9 @@ nav [aria-current="page"]{color:var(--copper-text);--ink:var(--copper-text)}
 .nav-row nav{grid-column:2;grid-row:1}
 .nav-row .page-brand{grid-column:3;grid-row:1;justify-self:end}
 @media(max-width:660px){
-  .nav-row{grid-template-columns:1fr 1fr;gap:0}
-  .nav-row .page-brand{grid-column:1/-1;grid-row:1;justify-self:center;font-size:26px}
-  .nav-row nav{grid-column:1/-1;grid-row:2;justify-content:center;width:100%;gap:clamp(9px,4vw,24px);font-size:clamp(15px,4vw,17px)}
+  .nav-row{display:flex;justify-content:center;gap:0}
+  .nav-row .page-brand{display:none}
+  .nav-row nav{width:auto;justify-content:center;gap:clamp(9px,4vw,24px);font-size:clamp(15px,4vw,17px)}
 }
 @media(max-width:360px){.nav-row nav{gap:9px;font-size:14px}}
 
@@ -342,7 +342,8 @@ header:has(>.nav-row){view-transition-name:site-header}
 }
 @media(max-width:660px){
   :root{--site-nav-font:clamp(15px,4vw,17px);--site-nav-extra:38px}
-  .nav-row{grid-template-rows:38px auto}
+  /* Only the shared home/archive header loses the wordmark row. */
+  header:has(>.nav-row):not(.logo-left){--site-header-height:calc(var(--site-header-top) + 400px + var(--site-header-gap) - 30px + var(--project-detail-nav-height))}
 }
 @media(max-width:480px){:root{--site-header-gap:12px}}
 @media(max-width:360px){:root{--site-nav-font:14px}}
