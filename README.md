@@ -51,7 +51,7 @@ Effekt in `tools/render-logo.html`:
 
 ## Animationen
 
-Parallax des Hintergrund-H und des runden Signets sind reines CSS. Die Projektbeschreibungen sind immer sichtbar und die gesamten Projektblöcke verlinken eigene Unterseiten. Das Signet scrollt etwas langsamer als die Seite, ohne zusätzliche Transparenzanimation. Browser ohne
+Parallax des Hintergrund-H und des runden Signets auf Home sind reines CSS. Auf der Projektübersicht folgt das Signet per JavaScript der absoluten Scrollposition, unabhängig von der Trefferzahl; CSS bleibt als Fallback verfügbar. Die Projektbeschreibungen sind immer sichtbar und die gesamten Projektblöcke verlinken eigene Unterseiten. Das Signet scrollt etwas langsamer als die Seite, ohne zusätzliche Transparenzanimation. Browser ohne
 Unterstützung (Parallax: Firefox vor 159) zeigen die Seite ohne Bewegung.
 Die Parallax läuft bewusst auch bei «Bewegung reduzieren» im System.
 

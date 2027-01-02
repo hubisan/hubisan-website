@@ -2,6 +2,28 @@
 (() => {
   const section = document.querySelector('#projekte[data-view="archive"]');
   if (!section) return;
+  // Filtering changes the document height. Drive the signet from absolute
+  // scroll pixels instead of a scroll timeline that can be invalidated by layout.
+  const badge = document.querySelector('.archive-view header .brand');
+  if (badge) {
+    let travel = 180;
+    let previousOffset = -1;
+    const updateBadge = () => {
+      const offset = Math.max(0, Math.min(window.scrollY, 800)) * travel / 800;
+      if (offset === previousOffset) return;
+      previousOffset = offset;
+      badge.style.setProperty('--archive-badge-offset', offset + 'px');
+    };
+    const resizeBadge = () => {
+      travel = parseFloat(getComputedStyle(badge).getPropertyValue('--badge-travel')) || 180;
+      updateBadge();
+    };
+    resizeBadge();
+    badge.classList.add('archive-parallax');
+    window.addEventListener('scroll', updateBadge, {passive:true});
+    window.addEventListener('resize', resizeBadge, {passive:true});
+    window.addEventListener('pageshow', resizeBadge);
+  }
   const PAGE_SIZE = 20;
   const cards = [...section.querySelectorAll('.project')];
   const pagination = section.querySelector('.project-pagination');

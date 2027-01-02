@@ -131,7 +131,7 @@ html,body,.brand,nav,h1,h2,strong,.info p,small,footer{font-variant-ligatures:co
 /* A restrained parallax: the badge follows the scroll a little longer
    without moving independently into the content. */
 @keyframes badge-parallax{to{transform:translateY(var(--badge-travel,180px))}}
-.brand{animation:badge-parallax 1ms linear both;animation-timeline:scroll(root);animation-range:0 800px}
+.brand{--badge-travel:180px;animation:badge-parallax 1ms linear both;animation-timeline:scroll(root);animation-range:0 800px}
 @media(max-width:760px){.brand{--badge-travel:130px}}
 @media print{#logo-art,.brand{animation:none}}
 
@@ -313,9 +313,14 @@ header:has(>.nav-row){view-transition-name:site-header}
 @media(max-width:480px){.project-pagination{gap:3px}.pagination-control{min-width:34px;padding:6px 7px}}
 @media(forced-colors:active){.pagination-control[aria-current="page"]{border:1px solid Highlight;color:Highlight}}
 
-/* Keep the archive scroll timeline active and the search field stable,
-   even when live filtering reduces the list to zero matches. */
-.archive-view .project-archive{min-height:100vh}
+/* Do not let changing results move the viewport's automatic scroll anchor.
+   The extra 96px keeps the search controls reachable even with no results. */
+html:has(>body.archive-view),body.archive-view{overflow-anchor:none}
+.archive-view .project-archive{min-height:calc(100vh + 96px)}
+/* The archive logo follows absolute scroll pixels, not the changing scroll range. */
+@media screen{
+  .archive-view .brand.archive-parallax{animation:none;transform:translateY(var(--archive-badge-offset,0px))}
+}
 
 /* Shared header baseline: the first section rule aligns across Home, Projects
    and project details. The formula mirrors the original logo header spacing. */
