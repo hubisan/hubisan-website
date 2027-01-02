@@ -56,11 +56,11 @@ h1,h2 {
 .project-link{gap:clamp(16px,3vw,42px);padding:21px 0}
 .project-link strong{flex:1;min-width:0;color:var(--mint-text);font-size:clamp(21px,2.6vw,26px);line-height:1.4;padding-block:.04em .12em}
 .project-link span:not(.project-arrow){width:20%;font-size:17px}
-.project-link small,.label small,.project-meta small{font-size:15px;flex-shrink:0}
+.label small,.project-meta small{font-size:15px;flex-shrink:0}
 .project-arrow{color:var(--mint-text);font-size:24px;line-height:1;width:1em;text-align:right}
 .project-card:hover .project-arrow,.project-card:focus-within .project-arrow{color:var(--mint-text)}
 
-.project-description p{max-width:78ch;padding:0 0 26px;margin-left:calc(clamp(16px,3vw,42px) + 18px);font-size:17px}
+.project-description p{max-width:78ch;padding:0 0 26px;font-size:17px}
 .info h2{padding:24px 0}
 .info p{font-size:clamp(22px,2.65vw,30px);line-height:1.28;letter-spacing:-.03em;padding:30px 6% 22px 24%}
 #profil p>span{display:block;max-width:78ch}
@@ -78,10 +78,10 @@ nav{gap:16px;font-size:17px}
 .label,.info h2{padding:19px 0}
 .project-link span:not(.project-arrow),.label small{display:none}
 .project-link{padding:18px 0;gap:12px}
-.project-link small,.label small,.project-meta small{font-size:14px}
+.label small,.project-meta small{font-size:14px}
 footer{font-size:11px}
 .info p{padding:22px 0 20px}
-.project-description p{margin-left:26px;font-size:16px}
+.project-description p{font-size:16px}
 }
 @media(max-width:480px){
 header{gap:12px;padding-bottom:24px}
@@ -207,14 +207,14 @@ header.project-header-fade{overflow:visible;padding-bottom:24px}
 .project-filter:hover,.projects-more:hover,.project-tag:hover{color:var(--cream-text)}
 .project-empty{max-width:78ch;padding:20px 0;color:var(--cream-text)}
 /* The title link stretches over the card; the separately focusable tag stays on top. */
-.project-link{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(105px,20%) auto auto;align-items:center}
+.project-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,20%) auto auto;align-items:center}
 .project-title{color:inherit}
 .project-title::after{content:"";position:absolute;inset:0;z-index:1}
 .project-title:focus-visible::after{outline:2px solid var(--mint);outline-offset:-2px}
 .project-tag{position:relative;z-index:2;justify-self:start;display:inline-block;max-width:100%;box-sizing:border-box;text-align:left;font-size:14px;line-height:1.4;color:#a9e5d9;background:#98e7d51c;border-radius:20px;padding:5px 12px;text-decoration:none;overflow-wrap:anywhere;transition:background-color .18s ease,color .18s ease}
 .project-tag:hover,.project-tag:focus-visible,.project-tag[aria-pressed="true"]{color:var(--mint-text);background-color:#98e7d533}
 .project-tag:disabled{cursor:default;text-decoration:none}
-@media(max-width:760px){.project-link{grid-template-columns:auto minmax(0,1fr) auto auto;row-gap:3px}.project-link .project-tag{grid-column:2/4;grid-row:2;font-size:14px}.project-link small:nth-of-type(2){grid-column:3;grid-row:1}.project-link .project-arrow{grid-column:4;grid-row:1}.project-tools{gap:10px}}
+@media(max-width:760px){.project-link{grid-template-columns:minmax(0,1fr) auto auto;row-gap:3px}.project-link .project-tag{grid-column:1/3;grid-row:2;font-size:14px}.project-link .project-arrow{grid-column:3;grid-row:1}.project-tools{gap:10px}}
 
 /* Reusable tooltip, available on hover and keyboard focus. */
 .tooltip-anchor{position:absolute;top:40px;right:0;display:inline-flex;align-items:center;z-index:5}
@@ -241,7 +241,7 @@ header.project-header-fade{overflow:visible;padding-bottom:24px}
 .project-date-updated,.project-date-separator{color:#a09aa7}
 .project-date-separator{margin-inline:7px}
 @media(forced-colors:active){.project-tag{border:1px solid LinkText;color:LinkText}.project-date-updated,.project-date-separator{color:CanvasText}}
-@media(max-width:760px){.project-link .project-date{grid-column:3;grid-row:1;font-size:13px}.project-dates{font-size:13px}}
+@media(max-width:760px){.project-link .project-date{grid-column:2;grid-row:1;font-size:13px}.project-dates{font-size:13px}}
 
 /* Compact navigation/brand row on the archive and project details. */
 .page-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;margin-bottom:24px}
