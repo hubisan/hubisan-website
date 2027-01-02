@@ -188,12 +188,11 @@ header.project-header-fade{overflow:visible;padding-bottom:24px}
 /* Language-aware hyphenation; leave navigation and email addresses intact. */
 .project-description p,.project-body p,#profil p>span,.project-link strong,.project-page h1{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
 
-/* A quiet language switch on the same navigation row. */
-.nav-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;width:100%;position:relative;z-index:1}
-.nav-row nav{grid-column:2}
+/* A compact, inherently sized navigation centered under the signet. */
+.nav-row{display:flex;justify-content:center;align-items:center;width:100%;position:relative;z-index:1}
+.nav-row nav{width:auto}
 .language-switch{grid-column:1;justify-self:start;align-self:center;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#b3aab90c;color:#aaa1b0;font:400 13px/1.4 Fraunces,Georgia,serif;letter-spacing:.07em;white-space:nowrap;transition:background-color .2s,color .2s}
 .language-switch:hover,.language-switch:focus-visible{color:var(--copper-text);background:#e5a37120}
-@media(max-width:480px){.nav-row{grid-template-columns:minmax(0,1fr) auto;gap:10px}.nav-row nav{grid-column:1;width:100%;gap:clamp(8px,3vw,16px);font-size:clamp(15px,4vw,17px)}.language-switch{grid-column:2}}
 /* Search and filters are progressive enhancements; all cards remain in HTML. */
 #projekte [hidden]{display:none!important}
 .project-tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:0 0 30px}
@@ -264,8 +263,6 @@ nav [aria-current="page"]{color:var(--copper-text);--ink:var(--copper-text)}
 
 /* Four navigation links, with room for the language control on narrow screens. */
 .nav-row nav a,.archive-nav a{white-space:nowrap}
-@media(max-width:480px){.nav-row{gap:8px}.nav-row nav{gap:clamp(6px,2.3vw,14px);font-size:clamp(14px,3.8vw,17px)}}
-@media(max-width:360px){.nav-row nav{gap:6px;font-size:14px}}
 @media(min-width:761px) and (max-width:920px){.archive-nav{gap:clamp(10px,1.8vw,17px)}.archive-view .page-top{gap:10px}}
 
 /* The archive label picker uses the same quiet, textured palette as the tooltips. */
@@ -291,12 +288,8 @@ nav [aria-current="page"]{color:var(--copper-text);--ink:var(--copper-text)}
 @media(forced-colors:active){.label-picker-menu{background:Canvas;color:CanvasText;border-color:ButtonText}.label-picker-option[aria-selected="true"]{color:HighlightText;background:Highlight}.label-picker-clear{color:ButtonText}}
 
 /* Home and archive share the same header; only Home has a language control. */
-.nav-row nav{grid-column:2;grid-row:1}
-.nav-row .page-brand{grid-column:3;grid-row:1;justify-self:end}
 @media(max-width:660px){
-  .nav-row{display:flex;justify-content:center;gap:0}
-  .nav-row .page-brand{display:none}
-  .nav-row nav{width:auto;justify-content:center;gap:clamp(9px,4vw,24px);font-size:clamp(15px,4vw,17px)}
+  .nav-row nav{justify-content:center;gap:clamp(9px,4vw,24px);font-size:clamp(15px,4vw,17px)}
 }
 @media(max-width:360px){.nav-row nav{gap:9px;font-size:14px}}
 
